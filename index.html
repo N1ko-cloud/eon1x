@@ -26,7 +26,7 @@
         <a href="#aviso" class="hover:text-red-400 transition">Segurança</a>
       </nav>
 
-      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-zinc-800 text-zinc-300" aria-label="Menu">
+      <button id="menuBtn" type="button" class="md:hidden p-2 rounded-lg border border-zinc-800 text-zinc-300" aria-label="Menu">
         ☰
       </button>
     </div>
@@ -69,18 +69,18 @@
         class="w-full md:w-80 px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
 
       <div class="flex flex-wrap gap-2" id="filtrosCat">
-        <button data-cat="Todos" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white">Todos</button>
-        <button data-cat="Executores" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Executores</button>
-        <button data-cat="Scripts" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Scripts</button>
-        <button data-cat="Ferramentas" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Ferramentas</button>
+        <button type="button" data-cat="Todos" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white">Todos</button>
+        <button type="button" data-cat="Executores" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Executores</button>
+        <button type="button" data-cat="Scripts" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Scripts</button>
+        <button type="button" data-cat="Ferramentas" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Ferramentas</button>
       </div>
     </div>
 
     <div class="flex gap-2 mb-6 overflow-x-auto pb-1" id="filtrosPlat">
-      <button data-plat="Todas" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white">Todas Plataformas</button>
-      <button data-plat="Android" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Android</button>
-      <button data-plat="iOS" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">iOS</button>
-      <button data-plat="PC" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">PC</button>
+      <button type="button" data-plat="Todas" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white">Todas Plataformas</button>
+      <button type="button" data-plat="Android" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">Android</button>
+      <button type="button" data-plat="iOS" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">iOS</button>
+      <button type="button" data-plat="PC" class="plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800">PC</button>
     </div>
 
     <div id="gridItens" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -94,7 +94,7 @@
           <span id="mCategoria" class="text-[11px] font-bold uppercase text-red-400"></span>
           <h2 id="mTitulo" class="text-xl font-black text-white mt-0.5"></h2>
         </div>
-        <button id="fecharModal" class="p-2 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white">✕</button>
+        <button id="fecharModal" type="button" class="p-2 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white">✕</button>
       </div>
 
       <div class="flex flex-wrap gap-2 mt-3 text-xs">
@@ -108,7 +108,7 @@
       <div id="mScriptBox" class="hidden mt-4">
         <label class="block text-xs font-bold text-zinc-400 mb-1.5">Código do Script:</label>
         <pre id="mScriptCode" class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-red-300 overflow-x-auto"></pre>
-        <button id="btnCopiarScript" class="mt-2 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">
+        <button id="btnCopiarScript" type="button" class="mt-2 w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">
           Copiar Script
         </button>
       </div>
@@ -131,7 +131,7 @@
 
   <script>
     // ========================================================
-    // EDITE SEUS SCRIPTS E EXECUTORES AQUI EMBAIXO:
+    // SEUS SCRIPTS E EXECUTORES (Delta já configurado abaixo)
     // ========================================================
     const FERRAMENTAS = [
       {
@@ -139,10 +139,10 @@
         nome: "Delta Executor Mobile",
         categoria: "Executores",
         plataforma: "Android",
-        versao: "v2.65",
-        status: "ONLINE", // ONLINE, ATUALIZANDO ou OFFLINE
+        versao: "Atualizado",
+        status: "ONLINE",
         descricao: "Executor rápido para Android com suporte aos principais scripts Lua e interface leve.",
-        linkDestino: https://delta.filenetwork.vip/android.html, // TROQUE PELO SEU LINK DO MEDIAFIRE/MEGA
+        linkDestino: "https://delta.filenetwork.vip/android.html",
         usarBloqueador: true,
         scriptCodigo: ""
       },
@@ -211,91 +211,18 @@
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase text-red-400"></span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${corStatus(item.status)}"></span>
+              <span class="card-cat text-[11px] font-bold uppercase text-red-400"></span>
+              <span class="card-status text-[10px] font-bold px-2 py-0.5 rounded-full ${corStatus(item.status)}"></span>
             </div>
-            <h3 class="text-lg font-bold text-white"></h3>
-            <p class="mt-2 text-xs text-zinc-400 line-clamp-2"></p>
+            <h3 class="card-title text-lg font-bold text-white"></h3>
+            <p class="card-desc mt-2 text-xs text-zinc-400 line-clamp-2"></p>
           </div>
           <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs">
-            <span class="text-zinc-500 font-medium"></span>
-            <button class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 font-bold text-white transition">Ver Detalhes</button>
+            <span class="card-meta text-zinc-500 font-medium"></span>
+            <button type="button" class="card-btn px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 font-bold text-white transition">Ver Detalhes</button>
           </div>
         `;
 
-        card.querySelector("span:first-child").textContent = item.categoria;
-        card.querySelectorAll("span")[1].textContent = item.status;
-        card.querySelector("h3").textContent = item.nome;
-        card.querySelector("p").textContent = item.descricao;
-        card.querySelector(".text-zinc-500").textContent = `${item.plataforma} • ${item.versao}`;
-        card.querySelector("button").onclick = () => abrirModal(item);
-
-        grid.appendChild(card);
-      });
-    }
-
-    function abrirModal(item) {
-      document.getElementById("mCategoria").textContent = item.categoria;
-      document.getElementById("mTitulo").textContent = item.nome;
-      document.getElementById("mVersao").textContent = item.versao;
-      document.getElementById("mPlat").textContent = item.plataforma;
-
-      const st = document.getElementById("mStatus");
-      st.textContent = item.status;
-      st.className = "px-2.5 py-1 rounded-md font-bold " + corStatus(item.status);
-
-      document.getElementById("mDesc").textContent = item.descricao;
-
-      const scriptBox = document.getElementById("mScriptBox");
-      if (item.scriptCodigo) {
-        scriptBox.classList.remove("hidden");
-        document.getElementById("mScriptCode").textContent = item.scriptCodigo;
-        document.getElementById("btnCopiarScript").onclick = () => {
-          navigator.clipboard.writeText(item.scriptCodigo);
-          alert("Script copiado!");
-        };
-      } else {
-        scriptBox.classList.add("hidden");
-      }
-
-      const btn = document.getElementById("mBtnBaixar");
-      if (item.usarBloqueador) {
-        btn.href = `bloquear.html?nome=${encodeURIComponent(item.nome)}&bloquear=${encodeURIComponent(item.linkDestino)}`;
-      } else {
-        btn.href = item.linkDestino;
-        btn.target = "_blank";
-      }
-
-      modal.classList.remove("hidden");
-    }
-
-    document.getElementById("fecharModal").onclick = () => modal.classList.add("hidden");
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.add("hidden"); };
-
-    document.getElementById("buscaInput").addEventListener("input", (e) => {
-      buscaAtual = e.target.value.toLowerCase();
-      renderizar();
-    });
-
-    document.querySelectorAll(".cat-btn").forEach(btn => {
-      btn.onclick = () => {
-        catAtual = btn.dataset.cat;
-        document.querySelectorAll(".cat-btn").forEach(b => b.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800");
-        btn.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white";
-        renderizar();
-      };
-    });
-
-    document.querySelectorAll(".plat-btn").forEach(btn => {
-      btn.onclick = () => {
-        platAtual = btn.dataset.plat;
-        document.querySelectorAll(".plat-btn").forEach(b => b.className = "plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 border border-zinc-800");
-        btn.className = "plat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 text-white";
-        renderizar();
-      };
-    });
-
-    renderizar();
-  </script>
-</body>
-          </html>
+        card.querySelector(".card-cat").textContent = item.categoria;
+        card.querySelector(".card-status").textContent = item.status;
+        car
