@@ -25,9 +25,7 @@
       <p class="text-zinc-400 text-sm mt-2">Executores e scripts atualizados pela comunidade N1ko.</p>
     </section>
 
-    <!-- LISTA DE DOWNLOADS (Escrita direto no HTML para nunca sumir) -->
     <main class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
       <!-- CARD: DELTA EXECUTOR -->
       <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between">
         <div>
@@ -38,8 +36,7 @@
           <h2 class="text-xl font-bold">Delta Executor Mobile</h2>
           <p class="text-xs text-zinc-400 mt-1">Executor atualizado para rodar scripts no celular Android.</p>
         </div>
-        <a href="?nome=Delta%20Executor%20Mobile&bloquear=https%3A%2F%2Fdelta.filenetwork.vip%2Fandroid.html"
-          class="mt-5 block text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-sm text-white">
+        <a href="?go=delta" class="mt-5 block text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-sm text-white">
           Desbloquear & Baixar
         </a>
       </div>
@@ -59,7 +56,6 @@
           Copiar Script
         </button>
       </div>
-
     </main>
 
     <footer class="text-center text-xs text-zinc-500 mt-12 pt-6 border-t border-zinc-900">
@@ -67,44 +63,67 @@
     </footer>
   </div>
 
-  <!-- ================= TELA 2: BLOQUEADOR (Sub2Unlock) ================= -->
+  <!-- ================= TELA 2: BLOQUEADOR ================= -->
   <div id="telaBloqueio" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
       <div class="text-center">
         <div class="text-2xl font-black">N1<span class="text-red-500">KO</span></div>
         <h2 id="bTitulo" class="text-lg font-bold mt-2">Complete os passos para continuar</h2>
-        <p class="text-xs text-zinc-400 mt-1">Faça as ações abaixo para liberar o download.</p>
+        <p class="text-xs text-zinc-400 mt-1">Faça todas as ações abaixo para liberar o link.</p>
       </div>
 
       <div class="mt-5">
         <div class="flex justify-between text-xs text-zinc-400 mb-1">
           <span>Progresso</span>
-          <span id="bProgresso" class="font-bold text-red-400">0 / 2</span>
+          <span id="bProgresso" class="font-bold text-red-400">0 / 3</span>
         </div>
         <div class="w-full h-2.5 bg-zinc-950 rounded-full overflow-hidden">
           <div id="bBarra" class="h-full bg-red-600 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <div id="bPassos" class="mt-5 space-y-3"></div>
+      <div id="bPassos" class="mt-5 space-y-2.5"></div>
 
       <button id="bContinuar" type="button" disabled
         class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-zinc-800 text-zinc-500 cursor-not-allowed">
         🔒 Continue (Complete os passos)
       </button>
 
+      <a id="bContinuar2" href="#" class="hidden mt-2.5 block text-center w-full py-3 rounded-xl font-bold text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200">
+        ⚡ Link Alternativo (Encurtador 2)
+      </a>
+
       <a href="index.html" class="block text-center text-xs text-zinc-500 mt-4">← Voltar para o N1ko</a>
     </div>
   </div>
 
-  <!-- ================= TELA 3: GERADOR DE LINKS ================= -->
+  <!-- ================= TELA 3: GERADOR + ENCURTADORES ================= -->
   <div id="telaGerador" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-3">
       <h2 class="text-xl font-black">Gerar Link Bloqueado</h2>
+
+      <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+        <p class="text-[11px] font-bold text-zinc-400 mb-2">Encurtadores rápidos (abra para encurtar antes):</p>
+        <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <a href="https://encurta.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-red-400 font-semibold">EncurtaNet</a>
+          <a href="https://linkvertise.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-amber-400 font-semibold">Linkvertise</a>
+          <a href="https://loot-link.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-indigo-400 font-semibold">LootLabs</a>
+          <a href="https://work.ink" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-emerald-400 font-semibold">Work.ink</a>
+          <a href="https://urlify.xyz" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-sky-400 font-semibold">Urlify</a>
+        </div>
+      </div>
+
       <input id="gNome" type="text" placeholder="Nome (ex: Delta Executor)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
       <input id="gYt" type="url" placeholder="Link do seu Canal do YouTube" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gLike" type="url" placeholder="Link do Vídeo para dar Like" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gDest" type="url" placeholder="Link final do Download (ex: MediaFire / Delta)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <input id="gLike" type="url" placeholder="Link do Vídeo (Like & Comentário)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <label class="flex items-center gap-2 text-xs text-zinc-300 px-1">
+        <input id="gCom" type="checkbox" checked class="accent-red-600" />
+        Pedir também "Deixe um Comentário"
+      </label>
+      <input id="gDc" type="url" placeholder="Link do Discord (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <input id="gDest" type="url" placeholder="Link 1 Final / Encurtador (obrigatório)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <input id="gDest2" type="url" placeholder="Link 2 Alternativo / Outro Encurtador (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+
       <button id="gBtn" type="button" class="w-full py-3 rounded-xl bg-red-600 font-bold text-sm">Gerar Link Agora</button>
       <div id="gRes" class="hidden space-y-2 pt-2">
         <input id="gOut" readonly class="w-full p-2.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-emerald-400" />
@@ -115,16 +134,26 @@
   </div>
 
   <script>
-    // TROQUE AQUI PELOS LINKS DO SEU CANAL DO YOUTUBE:
-    const MEU_CANAL = "https://www.youtube.com/@eoon1x";
-    const MEU_VIDEO = "https://www.youtube.com/@eoon1x";
+    // ================= CONFIGURE SEUS LINKS AQUI =================
+    const MEU_CANAL = "https://www.youtube.com"; // Seu canal do YouTube
+    const MEU_VIDEO = "https://www.youtube.com"; // Seu vídeo para Like e Comentário
+    const MEU_DISCORD = "";                      // Opcional: link do Discord
+    const PEDIR_COMENTARIO = true;               // true = pede comentário | false = não pede
+
+    // ATALHOS CURTOS (Delta já com seu link do Linkvertise!)
+    const ATALHOS = {
+      delta: {
+        nome: "Delta Executor Mobile",
+        link: "https://link-target.net/11166291/Hrltc1lkg8cW",
+        link2: ""
+      }
+    };
+    // =============================================================
 
     function copiarTexto(txt) {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(txt).then(() => alert("Copiado!")).catch(() => prompt("Copie:", txt));
-      } else {
-        prompt("Copie:", txt);
-      }
+      } else { prompt("Copie:", txt); }
     }
 
     function limparUrl(raw) {
@@ -142,6 +171,8 @@
     }
 
     const p = new URLSearchParams(window.location.search);
+    const goKey = p.get("go");
+    const atalho = goKey && ATALHOS[goKey] ? ATALHOS[goKey] : null;
 
     if (p.get("gerar") === "1") {
       document.getElementById("telaCatalogo").classList.add("hidden");
@@ -149,32 +180,48 @@
 
       document.getElementById("gBtn").onclick = () => {
         const dest = limparUrl(document.getElementById("gDest").value);
-        if (!dest) return alert("Coloque um link final válido!");
+        if (!dest) return alert("Coloque o Link 1 válido!");
         const q = new URLSearchParams();
         q.set("bloquear", dest);
-        if (document.getElementById("gNome").value.trim()) q.set("nome", document.getElementById("gNome").value.trim());
+        const nome = document.getElementById("gNome").value.trim();
+        if (nome) q.set("nome", nome);
         const yt = limparUrl(document.getElementById("gYt").value);
         const lk = limparUrl(document.getElementById("gLike").value);
+        const dc = limparUrl(document.getElementById("gDc").value);
+        const d2 = limparUrl(document.getElementById("gDest2").value);
         if (yt) q.set("yt", yt);
         if (lk) q.set("like", lk);
+        if (dc) q.set("dc", dc);
+        if (d2) q.set("link2", d2);
+        q.set("com", document.getElementById("gCom").checked ? "1" : "0");
         document.getElementById("gOut").value = window.location.href.split("?")[0] + "?" + q.toString();
         document.getElementById("gRes").classList.remove("hidden");
       };
       document.getElementById("gCopy").onclick = () => copiarTexto(document.getElementById("gOut").value);
 
-    } else if (p.get("bloquear")) {
+    } else if (atalho || p.get("bloquear")) {
       document.getElementById("telaCatalogo").classList.add("hidden");
       document.getElementById("telaBloqueio").classList.remove("hidden");
 
-      if (p.get("nome")) document.getElementById("bTitulo").textContent = p.get("nome");
-      const destino = limparUrl(p.get("bloquear")) || "index.html";
-      const passos = [
-        { nome: "Inscreva-se no Canal", url: limparUrl(p.get("yt")) || MEU_CANAL, cor: "bg-red-600", feito: false },
-        { nome: "Deixe o Like no Vídeo", url: limparUrl(p.get("like")) || MEU_VIDEO, cor: "bg-zinc-800 border border-zinc-700", feito: false }
-      ];
+      const titulo = p.get("nome") || (atalho ? atalho.nome : null);
+      if (titulo) document.getElementById("bTitulo").textContent = titulo;
+
+      const destino = limparUrl(p.get("bloquear")) || (atalho ? limparUrl(atalho.link) : null) || "index.html";
+      const destino2 = limparUrl(p.get("link2")) || (atalho ? limparUrl(atalho.link2) : null);
+      const ytUrl = limparUrl(p.get("yt")) || limparUrl(MEU_CANAL);
+      const videoUrl = limparUrl(p.get("like")) || limparUrl(MEU_VIDEO);
+      const dcUrl = limparUrl(p.get("dc")) || limparUrl(MEU_DISCORD);
+      const pedirCom = p.get("com") !== null ? p.get("com") === "1" : PEDIR_COMENTARIO;
+
+      const passos = [];
+      if (ytUrl) passos.push({ nome: "Inscreva-se no Canal", url: ytUrl, cor: "bg-red-600", feito: false });
+      if (videoUrl) passos.push({ nome: "Deixe o Like no Vídeo", url: videoUrl, cor: "bg-zinc-800 border border-zinc-700", feito: false });
+      if (pedirCom && videoUrl) passos.push({ nome: "Deixe um Comentário", url: videoUrl, cor: "bg-zinc-800 border border-zinc-700", feito: false });
+      if (dcUrl) passos.push({ nome: "Entrar no Discord", url: dcUrl, cor: "bg-indigo-600", feito: false });
 
       const box = document.getElementById("bPassos");
       const cont = document.getElementById("bContinuar");
+      const cont2 = document.getElementById("bContinuar2");
 
       function checar() {
         const feitos = passos.filter(x => x.feito).length;
@@ -184,6 +231,10 @@
           cont.disabled = false;
           cont.className = "mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-emerald-600 text-white cursor-pointer";
           cont.textContent = "🔓 Continue / Acessar Download";
+          if (destino2) {
+            cont2.href = destino2;
+            cont2.classList.remove("hidden");
+          }
         }
       }
 
@@ -192,7 +243,7 @@
         btn.type = "button";
         btn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white flex justify-between items-center " + item.cor;
         btn.innerHTML = "<span></span><span class='text-xs'>Abrir →</span>";
-        btn.querySelector("span").textContent = item.nome;
+        btn.querySelectorAll("span")[0].textContent = item.nome;
         btn.onclick = () => {
           window.open(item.url, "_blank", "noopener,noreferrer");
           if (item.feito) return;
@@ -208,6 +259,7 @@
         box.appendChild(btn);
       });
 
+      checar();
       cont.onclick = () => { if (!cont.disabled) window.location.href = destino; };
     }
   </script>
