@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>N1ko — Scripts & Executores</title>
+  <title>eon1x — Scripts & Executores</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
 
-  <!-- ================= TELA 1: SITE N1KO ================= -->
+  <!-- ================= TELA 1: SITE EON1X ================= -->
   <div id="telaCatalogo" class="max-w-4xl mx-auto px-4 py-6">
     <header class="flex items-center justify-between border-b border-zinc-800 pb-4">
       <div class="flex items-center gap-2">
-        <span class="text-2xl font-black tracking-wider">N1<span class="text-red-500">KO</span></span>
+        <span class="text-2xl font-black tracking-wider">eon<span class="text-red-500">1x</span></span>
         <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40">ONLINE</span>
       </div>
       <a href="?gerar=1" class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold text-red-400">
@@ -20,46 +20,26 @@
       </a>
     </header>
 
-    <section class="text-center py-10">
+    <section class="text-center py-8">
       <h1 class="text-3xl md:text-5xl font-black">YOUR TOOLS. <span class="text-red-500">YOUR RULES.</span></h1>
-      <p class="text-zinc-400 text-sm mt-2">Executores e scripts atualizados pela comunidade N1ko.</p>
+      <p class="text-zinc-400 text-sm mt-2">Executores e scripts de jogos atualizados pela comunidade eon1x.</p>
     </section>
 
-    <main class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <!-- CARD: DELTA EXECUTOR -->
-      <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold text-red-400 uppercase">Executor • Android</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">ONLINE</span>
-          </div>
-          <h2 class="text-xl font-bold">Delta Executor Mobile</h2>
-          <p class="text-xs text-zinc-400 mt-1">Executor atualizado para rodar scripts no celular Android.</p>
-        </div>
-        <a href="?go=delta" class="mt-5 block text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-sm text-white">
-          Desbloquear & Baixar
-        </a>
+    <!-- BUSCA E FILTROS -->
+    <div class="flex flex-col sm:flex-row gap-3 justify-between mb-6">
+      <input id="busca" type="search" placeholder="Pesquisar jogo ou executor..."
+        class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
+      <div id="filtrosCat" class="flex gap-2">
+        <button type="button" data-cat="Todos" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white">Todos</button>
+        <button type="button" data-cat="Executores" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Executores</button>
+        <button type="button" data-cat="Scripts" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Scripts</button>
       </div>
+    </div>
 
-      <!-- CARD: EXEMPLO DE SCRIPT -->
-      <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between">
-        <div>
-          <div class="flex justify-between items-center mb-2">
-            <span class="text-xs font-bold text-red-400 uppercase">Script Lua</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400">ONLINE</span>
-          </div>
-          <h2 class="text-xl font-bold">N1ko Universal Hub</h2>
-          <p class="text-xs text-zinc-400 mt-1">Cole aqui a descrição do seu script favorito.</p>
-        </div>
-        <button type="button" onclick="copiarTexto('loadstring(game:HttpGet(&quot;https://pastebin.com/raw/EXEMPLO&quot;))()')"
-          class="mt-5 w-full py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold text-sm text-white">
-          Copiar Script
-        </button>
-      </div>
-    </main>
+    <main id="gridCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></main>
 
     <footer class="text-center text-xs text-zinc-500 mt-12 pt-6 border-t border-zinc-900">
-      ⚠️ Use sempre arquivos e scripts de fontes confiáveis. N1ko Platform.
+      ⚠️ Use sempre arquivos e scripts de fontes confiáveis. eon1x Platform.
     </footer>
   </div>
 
@@ -67,9 +47,9 @@
   <div id="telaBloqueio" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
       <div class="text-center">
-        <div class="text-2xl font-black">N1<span class="text-red-500">KO</span></div>
+        <div class="text-2xl font-black">eon<span class="text-red-500">1x</span></div>
         <h2 id="bTitulo" class="text-lg font-bold mt-2">Complete os passos para continuar</h2>
-        <p class="text-xs text-zinc-400 mt-1">Faça todas as ações abaixo para liberar o link.</p>
+        <p class="text-xs text-zinc-400 mt-1">Faça todas as ações abaixo para liberar o download.</p>
       </div>
 
       <div class="mt-5">
@@ -93,7 +73,7 @@
         ⚡ Link Alternativo (Encurtador 2)
       </a>
 
-      <a href="index.html" class="block text-center text-xs text-zinc-500 mt-4">← Voltar para o N1ko</a>
+      <a href="index.html" class="block text-center text-xs text-zinc-500 mt-4">← Voltar para o eon1x</a>
     </div>
   </div>
 
@@ -101,9 +81,8 @@
   <div id="telaGerador" class="hidden min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-3">
       <h2 class="text-xl font-black">Gerar Link Bloqueado</h2>
-
       <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-        <p class="text-[11px] font-bold text-zinc-400 mb-2">Encurtadores rápidos (abra para encurtar antes):</p>
+        <p class="text-[11px] font-bold text-zinc-400 mb-2">Encurtadores rápidos:</p>
         <div class="flex flex-wrap gap-1.5 text-[11px]">
           <a href="https://encurta.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-red-400 font-semibold">EncurtaNet</a>
           <a href="https://linkvertise.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-amber-400 font-semibold">Linkvertise</a>
@@ -113,7 +92,7 @@
         </div>
       </div>
 
-      <input id="gNome" type="text" placeholder="Nome (ex: Delta Executor)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <input id="gNome" type="text" placeholder="Nome (ex: Script Blox Fruits)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
       <input id="gYt" type="url" placeholder="Link do seu Canal do YouTube" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
       <input id="gLike" type="url" placeholder="Link do Vídeo (Like & Comentário)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
       <label class="flex items-center gap-2 text-xs text-zinc-300 px-1">
@@ -122,7 +101,7 @@
       </label>
       <input id="gDc" type="url" placeholder="Link do Discord (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
       <input id="gDest" type="url" placeholder="Link 1 Final / Encurtador (obrigatório)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gDest2" type="url" placeholder="Link 2 Alternativo / Outro Encurtador (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+      <input id="gDest2" type="url" placeholder="Link 2 Alternativo (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
 
       <button id="gBtn" type="button" class="w-full py-3 rounded-xl bg-red-600 font-bold text-sm">Gerar Link Agora</button>
       <div id="gRes" class="hidden space-y-2 pt-2">
@@ -134,21 +113,38 @@
   </div>
 
   <script>
-    // ================= CONFIGURE SEUS LINKS AQUI =================
-    const MEU_CANAL = "https://www.youtube.com/@eoon1x"; // Seu canal do YouTube
-    const MEU_VIDEO = "https://youtu.be/T95Zc-gDERo?is=DfQHMZkkBSBr6aiU"; // Seu vídeo para Like e Comentário
+    // ================= 1. CONFIGURE SEU CANAL E VÍDEO =================
+    const MEU_CANAL = "https://www.youtube.com"; // Troque pelo link do seu canal
+    const MEU_VIDEO = "https://www.youtube.com"; // Troque pelo link do seu vídeo
     const MEU_DISCORD = "";                      // Opcional: link do Discord
     const PEDIR_COMENTARIO = true;               // true = pede comentário | false = não pede
 
-    // ATALHOS CURTOS (Delta já com seu link do Linkvertise!)
-    const ATALHOS = {
-      delta: {
+    // ================= 2. ADICIONE SEUS EXECUTORES E SCRIPTS =================
+    const ITENS = [
+      {
+        id: "delta",
         nome: "Delta Executor Mobile",
+        jogo: "Executor • Android",
+        categoria: "Executores",
+        status: "ONLINE",
+        descricao: "Executor atualizado para rodar scripts no celular Android.",
         link: "https://link-target.net/11166291/Hrltc1lkg8cW",
-        link2: ""
+        link2: "",
+        bloquear: true
+      },
+      {
+        id: "blox-fruits",
+        nome: "Script Blox Fruits",
+        jogo: "Blox Fruits",
+        categoria: "Scripts",
+        status: "ONLINE",
+        descricao: "Download do script atualizado para Blox Fruits.",
+        link: "https://link-target.net/SEU_LINK_BLOX_FRUITS", // <--- TROQUE PELO LINK DO DOWNLOAD / LINKVERTISE
+        link2: "",
+        bloquear: true
       }
-    };
-    // =============================================================
+    ];
+    // =========================================================================
 
     function copiarTexto(txt) {
       if (navigator.clipboard) {
@@ -172,7 +168,7 @@
 
     const p = new URLSearchParams(window.location.search);
     const goKey = p.get("go");
-    const atalho = goKey && ATALHOS[goKey] ? ATALHOS[goKey] : null;
+    const atalho = goKey ? ITENS.find(x => x.id === goKey) : null;
 
     if (p.get("gerar") === "1") {
       document.getElementById("telaCatalogo").classList.add("hidden");
@@ -261,7 +257,81 @@
 
       checar();
       cont.onclick = () => { if (!cont.disabled) window.location.href = destino; };
+
+    } else {
+      let catAtual = "Todos";
+      let buscaAtual = "";
+      const grid = document.getElementById("gridCards");
+
+      function corStatus(st) {
+        if (st === "ONLINE") return "bg-emerald-500/20 text-emerald-400";
+        if (st === "ATUALIZANDO") return "bg-amber-500/20 text-amber-400";
+        return "bg-red-500/20 text-red-400";
+      }
+
+      function renderCatalogo() {
+        grid.innerHTML = "";
+        const lista = ITENS.filter(i => {
+          const okCat = catAtual === "Todos" || i.categoria === catAtual;
+          const okBusca = (i.nome + " " + i.jogo + " " + i.descricao).toLowerCase().includes(buscaAtual);
+          return okCat && okBusca;
+        });
+
+        if (lista.length === 0) {
+          grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-8 text-sm">Nenhum item encontrado.</p>';
+          return;
+        }
+
+        lista.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between";
+          card.innerHTML = `
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="c-jogo text-xs font-bold text-red-400 uppercase"></span>
+                <span class="c-st text-[10px] font-bold px-2 py-0.5 rounded-full ${corStatus(item.status)}"></span>
+              </div>
+              <h2 class="c-nome text-xl font-bold"></h2>
+              <p class="c-desc text-xs text-zinc-400 mt-1"></p>
+            </div>
+            <a class="c-btn mt-5 block text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-sm text-white"></a>
+          `;
+          card.querySelector(".c-jogo").textContent = item.jogo;
+          card.querySelector(".c-st").textContent = item.status;
+          card.querySelector(".c-nome").textContent = item.nome;
+          card.querySelector(".c-desc").textContent = item.descricao;
+
+          const btn = card.querySelector(".c-btn");
+          if (item.bloquear) {
+            btn.href = "?go=" + encodeURIComponent(item.id);
+            btn.textContent = "Desbloquear & Baixar";
+          } else {
+            btn.href = item.link;
+            btn.target = "_blank";
+            btn.rel = "noopener noreferrer";
+            btn.textContent = "Baixar Direto";
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("busca").addEventListener("input", (e) => {
+        buscaAtual = e.target.value.toLowerCase();
+        renderCatalogo();
+      });
+
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.onclick = () => {
+          catAtual = b.dataset.cat;
+          document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800");
+          b.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white";
+          renderCatalogo();
+        };
+      });
+
+      renderCatalogo();
     }
   </script>
 </body>
-          </html>
+  </html>
