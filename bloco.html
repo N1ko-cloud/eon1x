@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N1ko — Desbloquear Link</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- CARD DO BLOQUEADOR -->
+  <div id="boxBloqueio" class="w-full max-w-md rounded-2xl bg-zinc-950 border border-zinc-800 p-6 shadow-2xl">
+    <div class="text-center">
+      <a href="index.html" class="inline-block text-2xl font-black tracking-wider text-white">
+        N1<span class="text-red-500">KO</span>
+      </a>
+      <h1 id="tituloItem" class="mt-3 text-lg font-bold text-white">Complete as ações para continuar</h1>
+      <p class="mt-1 text-xs text-zinc-400">Siga os passos abaixo para liberar o link de download.</p>
+    </div>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div class="mt-5">
+      <div class="flex justify-between text-xs text-zinc-400 mb-1.5">
+        <span>Progresso</span>
+        <span id="txtProgresso" class="font-bold text-red-400">0 / 2</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+        <div id="barraProgresso" class="h-full bg-red-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- BOTÕES DE AÇÃO -->
+    <div id="listaPassos" class="mt-5 space-y-3"></div>
+
+    <!-- BOTÃO FINAL -->
+    <button id="btnContinuar" disabled
+      class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm transition bg-zinc-800 text-zinc-500 cursor-not-allowed">
+      🔒 Continue (Complete os passos)
+    </button>
+
+    <div class="mt-4 text-center">
+      <a href="index.html" class="text-xs text-zinc-500 hover:text-zinc-300">← Voltar para o site N1ko</a>
+    </div>
+  </div>
+
+  <!-- MODO GERADOR DE LINKS (?gerar=1) -->
+  <div id="boxGerador" class="hidden w-full max-w-md rounded-2xl bg-zinc-950 border border-zinc-800 p-6 shadow-2xl">
+    <h2 class="text-xl font-black text-white">Gerar Link Bloqueado</h2>
+    <p class="text-xs text-zinc-400 mt-1">Preencha os campos abaixo pelo celular e copie o link pronto.</p>
+
+    <div class="mt-4 space-y-3 text-sm">
+      <input id="gNome" type="text" placeholder="Nome (ex: Delta Executor v2)"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white" />
+      <input id="gYt" type="url" placeholder="Link do seu Canal do YouTube"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white" />
+      <input id="gLike" type="url" placeholder="Link do Vídeo para dar Like"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white" />
+      <input id="gDc" type="url" placeholder="Link do Discord (opcional)"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white" />
+      <input id="gDestino" type="url" placeholder="Link final do Download / Script (obrigatório)"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white" />
+
+      <button id="btnGerar" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-white">
+        Gerar Link Agora
+      </button>
+
+      <div id="resultadoBox" class="hidden pt-2">
+        <input id="linkGerado" readonly class="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-emerald-400" />
+        <button id="btnCopiarLink" class="mt-2 w-full py-2.5 rounded-xl bg-zinc-800 font-bold text-xs text-white">
+          Copiar Link Gerado
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="index.html" class="text-xs text-zinc-500 hover:text-zinc-300">← Voltar para o N1ko</a>
+    </div>
+  </div>
+
+  <script>
+    // ========================================================
+    // COLOQUE SEUS LINKS PADRÃO AQUI (para usar quando vier ?bloquear=LINK)
+    // ========================================================
+    const CONFIG_PADRAO = {
+      canalYoutube: "https://www.youtube.com", // Troque pelo seu canal!
+      videoLike: "https://www.youtube.com",    // Troque pelo seu vídeo!
+      discord: "",                             // Se quiser pedir Discord, cole o link aqui
+      tempoEsperaSegundos: 5
+    };
+    // ========================================================
+
+    function limparUrl(raw) {
+      if (!raw) return null;
+      let val = raw.trim();
+      if (!/^https?:\/\//i.test(val)) {
+        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) val = "https://" + val;
+        else return null;
+      }
+      try {
+        const u = new URL(val);
+        if (u.protocol === "http:" || u.protocol === "https:") return u.href;
+      } catch {}
+      return null;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+
+    // MODO GERADOR
+    if (params.get("gerar") === "1") {
+      document.getElementById("boxBloqueio").classList.add("hidden");
+      document.getElementById("boxGerador").classList.remove("hidden");
+
+      document.getElementById("btnGerar").onclick = () => {
+        const dest = limparUrl(document.getElementById("gDestino").value);
+        if (!dest) return alert("Coloque um link final válido (começando com https://)");
+
+        const base = window.location.href.split("?")[0];
+        const q = new URLSearchParams();
+        q.set("bloquear", dest);
+
+        const nome = document.getElementById("gNome").value.trim();
+        const yt = limparUrl(document.getElementById("gYt").value);
+        const like = limparUrl(document.getElementById("gLike").value);
+        const dc = limparUrl(document.getElementById("gDc").value);
+
+        if (nome) q.set("nome", nome);
+        if (yt) q.set("yt", yt);
+        if (like) q.set("like", like);
+        if (dc) q.set("dc", dc);
+
+        document.getElementById("linkGerado").value = `${base}?${q.toString()}`;
+        document.getElementById("resultadoBox").classList.remove("hidden");
+      };
+
+      document.getElementById("btnCopiarLink").onclick = () => {
+        const campo = document.getElementById("linkGerado");
+        navigator.clipboard.writeText(campo.value);
+        alert("Link copiado!");
+      };
+    } else {
+      // MODO BLOQUEIO NORMAL
+      const nomeItem = params.get("nome");
+      if (nomeItem) {
+        document.getElementById("tituloItem").textContent = nomeItem;
+      }
+
+      const destinoFinal = limparUrl(params.get("bloquear") || params.get("go")) || "index.html";
+      const ytUrl = limparUrl(params.get("yt")) || limparUrl(CONFIG_PADRAO.canalYoutube);
+      const likeUrl = limparUrl(params.get("like")) || limparUrl(CONFIG_PADRAO.videoLike);
+      const dcUrl = limparUrl(params.get("dc")) || limparUrl(CONFIG_PADRAO.discord);
+
+      const passos = [];
+      if (ytUrl) passos.push({ id: "yt", label: "Inscreva-se no Canal", cor: "bg-red-600 hover:bg-red-500", url: ytUrl, feito: false });
+      if (likeUrl) passos.push({ id: "like", label: "Deixe o Like no Vídeo", cor: "bg-zinc-800 hover:bg-zinc-700 border border-zinc-700", url: likeUrl, feito: false });
+      if (dcUrl) passos.push({ id: "dc", label: "Entrar no Discord", cor: "bg-indigo-600 hover:bg-indigo-500", url: dcUrl, feito: false });
+
+      const listaEl = document.getElementById("listaPassos");
+      const btnCont = document.getElementById("btnContinuar");
+
+      function atualizarProgresso() {
+        const total = passos.length;
+        const feitos = passos.filter(p => p.feito).length;
+        const pct = total === 0 ? 100 : Math.round((feitos / total) * 100);
+
+        document.getElementById("txtProgresso").textContent = `${feitos} / ${total}`;
+        document.getElementById("barraProgresso").style.width = `${pct}%`;
+
+        if (feitos === total) {
+          btnCont.disabled = false;
+          btnCont.className = "mt-6 w-full py-3.5 rounded-xl font-bold text-sm transition bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer";
+          btnCont.textContent = "🔓 Continue / Acessar Link";
+        }
+      }
+
+      passos.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = `w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white flex items-center justify-between transition ${p.cor}`;
+        btn.innerHTML = `<span></span><span class="text-xs opacity-90">Abrir →</span>`;
+        btn.querySelector("span:first-child").textContent = p.label;
+
+        btn.onclick = () => {
+          window.open(p.url, "_blank", "noopener,noreferrer");
+          if (p.feito) return;
+
+          btn.disabled = true;
+          btn.querySelector("span:last-child").textContent = "Verificando...";
+          setTimeout(() => {
+            p.feito = true;
+            btn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-950/50 border border-emerald-700/50 flex items-center justify-between";
+            btn.querySelector("span:last-child").textContent = "✓ Concluído";
+            atualizarProgresso();
+          }, CONFIG_PADRAO.tempoEsperaSegundos * 1000);
+        };
+
+        listaEl.appendChild(btn);
+      });
+
+      btnCont.onclick = () => {
+        if (!btnCont.disabled) window.location.href = destinoFinal;
+      };
+
+      atualizarProgresso();
+    }
+  </script>
+</body>
+  </html>
