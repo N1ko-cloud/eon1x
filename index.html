@@ -3,335 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>eon1x — Scripts & Executores</title>
+  <title>eon1x Scripts — Catálogo Premium</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{background:#09090b;color:#f4f4f5;font-family:system-ui,sans-serif}.no-sc::-webkit-scrollbar{display:none}</style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
+<body class="min-h-screen">
 
-  <!-- ================= TELA 1: SITE EON1X ================= -->
-  <div id="telaCatalogo" class="max-w-4xl mx-auto px-4 py-6">
-    <header class="flex items-center justify-between border-b border-zinc-800 pb-4">
-      <div class="flex items-center gap-2">
-        <span class="text-2xl font-black tracking-wider">eon<span class="text-red-500">1x</span></span>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40">ONLINE</span>
-      </div>
-      <a href="?gerar=1" class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-bold text-red-400">
-        + Gerar Link
-      </a>
-    </header>
-
-    <section class="text-center py-8">
-      <h1 class="text-3xl md:text-5xl font-black">YOUR TOOLS. <span class="text-red-500">YOUR RULES.</span></h1>
-      <p class="text-zinc-400 text-sm mt-2">Executores e scripts de jogos atualizados pela comunidade eon1x.</p>
-    </section>
-
-    <!-- BUSCA E FILTROS -->
-    <div class="flex flex-col sm:flex-row gap-3 justify-between mb-6">
-      <input id="busca" type="search" placeholder="Pesquisar jogo ou executor..."
-        class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
-      <div id="filtrosCat" class="flex gap-2">
-        <button type="button" data-cat="Todos" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white">Todos</button>
-        <button type="button" data-cat="Executores" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Executores</button>
-        <button type="button" data-cat="Scripts" class="cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800">Scripts</button>
+<div id="telaCatalogo" class="max-w-3xl mx-auto px-4 pb-12">
+  <header class="flex items-center justify-between py-4 border-b border-zinc-900">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center font-black text-white text-sm">E1</div>
+      <div>
+        <div class="text-sm font-black tracking-wide text-white leading-none">EON1X <span class="font-medium text-zinc-300">SCRIPTS</span></div>
+        <div class="text-[9px] tracking-[0.2em] text-zinc-500 uppercase mt-1">Catálogo Premium</div>
       </div>
     </div>
+    <button id="menuBtn" type="button" class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-200">☰</button>
+  </header>
 
-    <main id="gridCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></main>
+  <nav id="mobileMenu" class="hidden mt-2 p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-2 text-xs font-bold">
+    <a href="#catalogoArea" class="block py-2 px-3 rounded-lg hover:bg-zinc-800">Explorar Scripts</a>
+    <a href="?gerar=1" class="block py-2 px-3 rounded-lg bg-red-600/15 text-red-400">+ Gerar Link Bloqueado</a>
+  </nav>
 
-    <footer class="text-center text-xs text-zinc-500 mt-12 pt-6 border-t border-zinc-900">
-      ⚠️ Use sempre arquivos e scripts de fontes confiáveis. eon1x Platform.
-    </footer>
-  </div>
-
-  <!-- ================= TELA 2: BLOQUEADOR ================= -->
-  <div id="telaBloqueio" class="hidden min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6">
-      <div class="text-center">
-        <div class="text-2xl font-black">eon<span class="text-red-500">1x</span></div>
-        <h2 id="bTitulo" class="text-lg font-bold mt-2">Complete os passos para continuar</h2>
-        <p class="text-xs text-zinc-400 mt-1">Faça todas as ações abaixo para liberar o download.</p>
-      </div>
-
-      <div class="mt-5">
-        <div class="flex justify-between text-xs text-zinc-400 mb-1">
-          <span>Progresso</span>
-          <span id="bProgresso" class="font-bold text-red-400">0 / 3</span>
-        </div>
-        <div class="w-full h-2.5 bg-zinc-950 rounded-full overflow-hidden">
-          <div id="bBarra" class="h-full bg-red-600 transition-all duration-300" style="width: 0%"></div>
+  <section class="mt-5 space-y-3">
+    <div class="rounded-2xl p-4 bg-gradient-to-r from-red-950/40 via-zinc-900 to-zinc-950 border border-red-900/30 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-950 flex items-center justify-center font-black text-xs shrink-0">EON1X</div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-widest text-red-400 uppercase">Central da Comunidade</div>
+          <h2 class="text-sm font-black uppercase">Nosso Discord</h2>
+          <p class="text-[11px] text-zinc-400 truncate">Links diretos, suporte e atualizações em primeira mão.</p>
         </div>
       </div>
-
-      <div id="bPassos" class="mt-5 space-y-2.5"></div>
-
-      <button id="bContinuar" type="button" disabled
-        class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-zinc-800 text-zinc-500 cursor-not-allowed">
-        🔒 Continue (Complete os passos)
-      </button>
-
-      <a id="bContinuar2" href="#" class="hidden mt-2.5 block text-center w-full py-3 rounded-xl font-bold text-xs bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200">
-        ⚡ Link Alternativo (Encurtador 2)
-      </a>
-
-      <a href="index.html" class="block text-center text-xs text-zinc-500 mt-4">← Voltar para o eon1x</a>
+      <a id="bannerDiscord" href="https://discord.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-full bg-white text-zinc-950 font-bold text-xs">Acessar agora ↗</a>
     </div>
-  </div>
 
-  <!-- ================= TELA 3: GERADOR + ENCURTADORES ================= -->
-  <div id="telaGerador" class="hidden min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-3">
-      <h2 class="text-xl font-black">Gerar Link Bloqueado</h2>
-      <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
-        <p class="text-[11px] font-bold text-zinc-400 mb-2">Encurtadores rápidos:</p>
-        <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <a href="https://encurta.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-red-400 font-semibold">EncurtaNet</a>
-          <a href="https://linkvertise.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-amber-400 font-semibold">Linkvertise</a>
-          <a href="https://loot-link.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-indigo-400 font-semibold">LootLabs</a>
-          <a href="https://work.ink" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-emerald-400 font-semibold">Work.ink</a>
-          <a href="https://urlify.xyz" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-sky-400 font-semibold">Urlify</a>
+    <div class="rounded-2xl p-4 bg-gradient-to-r from-amber-950/35 via-zinc-900 to-zinc-950 border border-amber-800/30 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-800 flex items-center justify-center font-black text-base shrink-0">▶</div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold tracking-widest text-amber-400 uppercase">Canal Oficial</div>
+          <h2 class="text-sm font-black uppercase">Nosso YouTube</h2>
+          <p class="text-[11px] text-zinc-400 truncate">Novos scripts, executores e tutoriais atualizados.</p>
         </div>
       </div>
-
-      <input id="gNome" type="text" placeholder="Nome (ex: Script Blox Fruits)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gYt" type="url" placeholder="Link do seu Canal do YouTube" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gLike" type="url" placeholder="Link do Vídeo (Like & Comentário)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <label class="flex items-center gap-2 text-xs text-zinc-300 px-1">
-        <input id="gCom" type="checkbox" checked class="accent-red-600" />
-        Pedir também "Deixe um Comentário"
-      </label>
-      <input id="gDc" type="url" placeholder="Link do Discord (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gDest" type="url" placeholder="Link 1 Final / Encurtador (obrigatório)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-      <input id="gDest2" type="url" placeholder="Link 2 Alternativo (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
-
-      <button id="gBtn" type="button" class="w-full py-3 rounded-xl bg-red-600 font-bold text-sm">Gerar Link Agora</button>
-      <div id="gRes" class="hidden space-y-2 pt-2">
-        <input id="gOut" readonly class="w-full p-2.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-emerald-400" />
-        <button id="gCopy" type="button" class="w-full py-2.5 rounded-xl bg-zinc-800 font-bold text-xs">Copiar Link</button>
-      </div>
-      <a href="index.html" class="block text-center text-xs text-zinc-500 pt-2">← Voltar</a>
+      <a id="bannerYoutube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-full bg-white text-zinc-950 font-bold text-xs">Acessar agora ↗</a>
     </div>
+  </section>
+
+  <section id="catalogoArea" class="mt-8">
+    <div class="text-[11px] font-bold tracking-[0.2em] text-red-400 uppercase">Biblioteca de Recursos</div>
+    <h1 class="text-3xl font-black mt-1">Catálogo de scripts</h1>
+    <p class="text-xs text-zinc-400 mt-1">Encontre rapidamente o que você precisa.</p>
+
+    <div class="mt-4 relative flex items-center">
+      <span class="absolute left-4 text-zinc-500 text-sm">🔍</span>
+      <input id="busca" type="search" placeholder="Pesquisar e abrir um script..." class="w-full pl-10 pr-10 py-3.5 rounded-2xl bg-zinc-900 border border-zinc-800 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
+      <span class="hidden sm:inline-block absolute right-3.5 px-2 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-400 font-bold">/</span>
+    </div>
+
+    <div id="tabsCat" class="mt-4 flex gap-5 overflow-x-auto no-sc border-b border-zinc-900 text-[11px] font-bold tracking-wider uppercase whitespace-nowrap">
+      <button type="button" data-cat="Todos" class="tab-btn pb-3 border-b-2 border-red-500 text-white">Todos</button>
+      <button type="button" data-cat="Executores Android" class="tab-btn pb-3 border-b-2 border-transparent text-zinc-500">Executores Android</button>
+      <button type="button" data-cat="Executores Lite" class="tab-btn pb-3 border-b-2 border-transparent text-zinc-500">Executores Lite</button>
+      <button type="button" data-cat="Executores PC" class="tab-btn pb-3 border-b-2 border-transparent text-zinc-500">Executores PC</button>
+      <button type="button" data-cat="Scripts" class="tab-btn pb-3 border-b-2 border-transparent text-zinc-500">Scripts</button>
+    </div>
+
+    <div class="mt-4 text-xs text-zinc-400"><strong id="qtdResultados" class="text-white">0</strong> resultados encontrados</div>
+    <main id="gridCards" class="mt-3 space-y-6"></main>
+  </section>
+
+  <footer class="text-center text-[11px] text-zinc-600 mt-12 pt-6 border-t border-zinc-900">⚠️ Use sempre arquivos de fontes confiáveis • eon1x Scripts</footer>
+</div>
+
+<div id="telaBloqueio" class="hidden min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-red-900/30 p-6">
+    <div class="text-center">
+      <div class="text-2xl font-black tracking-wider">EON<span class="text-red-500">1X</span></div>
+      <h2 id="bTitulo" class="text-lg font-bold mt-2 uppercase">Complete os passos</h2>
+      <p class="text-xs text-zinc-400 mt-1">Faça todas as ações abaixo para liberar o download.</p>
+    </div>
+    <div class="mt-5">
+      <div class="flex justify-between text-xs text-zinc-400 mb-1"><span>Progresso</span><span id="bProgresso" class="font-bold text-red-400">0 / 3</span></div>
+      <div class="w-full h-2.5 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800"><div id="bBarra" class="h-full bg-red-600 transition-all duration-300" style="width:0%"></div></div>
+    </div>
+    <div id="bPassos" class="mt-5 space-y-2.5"></div>
+    <button id="bContinuar" type="button" disabled class="mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-zinc-800 text-zinc-500 cursor-not-allowed">🔒 Continue (Complete os passos)</button>
+    <a id="bContinuar2" href="#" class="hidden mt-2.5 block text-center w-full py-3 rounded-xl font-bold text-xs bg-blue-600 text-white">🔗 Link Direto / MediaFire</a>
+    <a href="index.html" class="block text-center text-xs text-zinc-500 mt-4">← Voltar para o catálogo</a>
   </div>
+</div>
 
-  <script>
-    // ================= 1. CONFIGURE SEU CANAL E VÍDEO =================
-    const MEU_CANAL = "https://www.youtube.com"; // Troque pelo link do seu canal
-    const MEU_VIDEO = "https://www.youtube.com"; // Troque pelo link do seu vídeo
-    const MEU_DISCORD = "";                      // Opcional: link do Discord
-    const PEDIR_COMENTARIO = true;               // true = pede comentário | false = não pede
+<div id="telaGerador" class="hidden min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-3">
+    <h2 class="text-xl font-black">Gerar Link Bloqueado</h2>
+    <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-wrap gap-1.5 text-[11px]">
+      <a href="https://encurta.net" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-red-400 font-semibold">EncurtaNet</a>
+      <a href="https://linkvertise.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-amber-400 font-semibold">Linkvertise</a>
+      <a href="https://loot-link.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-indigo-400 font-semibold">LootLabs</a>
+      <a href="https://work.ink" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-zinc-800 text-emerald-400 font-semibold">Work.ink</a>
+    </div>
+    <input id="gNome" type="text" placeholder="Nome (ex: Script Blox Fruits)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <input id="gYt" type="url" placeholder="Link do Canal do YouTube" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <input id="gLike" type="url" placeholder="Link do Vídeo (Like & Comentário)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <label class="flex items-center gap-2 text-xs text-zinc-300"><input id="gCom" type="checkbox" checked class="accent-red-600" /> Pedir "Deixe um Comentário"</label>
+    <input id="gDc" type="url" placeholder="Link do Discord (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <input id="gDest" type="url" placeholder="Link 1 Final / Linkvertise (obrigatório)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <input id="gDest2" type="url" placeholder="Link 2 Direto / MediaFire (opcional)" class="w-full p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm" />
+    <button id="gBtn" type="button" class="w-full py-3 rounded-xl bg-red-600 font-bold text-sm">Gerar Link Agora</button>
+    <div id="gRes" class="hidden space-y-2 pt-2">
+      <input id="gOut" readonly class="w-full p-2.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-emerald-400" />
+      <button id="gCopy" type="button" class="w-full py-2.5 rounded-xl bg-zinc-800 font-bold text-xs">Copiar Link</button>
+    </div>
+    <a href="index.html" class="block text-center text-xs text-zinc-500 pt-2">← Voltar</a>
+  </div>
+</div>
 
-    // ================= 2. ADICIONE SEUS EXECUTORES E SCRIPTS =================
-    const ITENS = [
-      {
-        id: "delta",
-        nome: "Delta Executor Mobile",
-        jogo: "Executor • Android",
-        categoria: "Executores",
-        status: "ONLINE",
-        descricao: "Executor atualizado para rodar scripts no celular Android.",
-        link: "https://link-target.net/11166291/Hrltc1lkg8cW",
-        link2: "",
-        bloquear: true
-      },
-      {
-        id: "blox-fruits",
-        nome: "Script Bloom Hub",
-        jogo: "Blox Fruits",
-        categoria: "Scripts",
-        status: "ONLINE",
-        descricao: "Download do script atualizado para Blox Fruits.",
-        link: "https://link-hub.net/11166291/eACjGTNMe65b", // <--- TROQUE PELO LINK DO DOWNLOAD / LINKVERTISE
-        link2: "",
-        bloquear: true
-      }
-    ];
-    // =========================================================================
+<script>
+  // ================= 1. SEUS LINKS DO YOUTUBE E DISCORD =================
+  const MEU_CANAL = "https://www.youtube.com";
+  const MEU_VIDEO = "https://www.youtube.com";
+  const MEU_DISCORD = "https://discord.com";
+  const PEDIR_COMENTARIO = true;
 
-    function copiarTexto(txt) {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(() => alert("Copiado!")).catch(() => prompt("Copie:", txt));
-      } else { prompt("Copie:", txt); }
+  // ================= 2. SEUS EXECUTORES E SCRIPTS =================
+  const ITENS = [
+    {
+      id: "delta",
+      grupo: "EXECUTORES ANDROID",
+      categoria: "Executores Android",
+      subtitulo: "EXECUTOR MOBILE",
+      statusTexto: "ATUALIZADO",
+      nome: "DELTA EXECUTOR",
+      descricao: "Acesso rápido à página oficial.",
+      imagem: "",
+      link: "https://link-target.net/11166291/Hrltc1lkg8cW",
+      linkDireto: "",
+      tutorial: "",
+      bloquear: true
+    },
+    {
+      id: "blox-fruits",
+      grupo: "BLOX FRUITS",
+      categoria: "Scripts",
+      subtitulo: "SCRIPTS DOS VÍDEOS",
+      statusTexto: "ATUALIZADO E SEM KEY!",
+      nome: "BLOX FRUITS HUB",
+      descricao: "Acesso rápido à página oficial.",
+      imagem: "",
+      link: "https://link-hub.net/11166291/eACjGTNMe65b",
+      linkDireto: "",
+      tutorial: "",
+      bloquear: true
     }
+  ];
 
-    function limparUrl(raw) {
-      if (!raw) return null;
-      let val = raw.trim();
-      if (!/^https?:\/\//i.test(val)) {
-        if (/^[a-z0-9.-]+\.[a-z]{2,}/i.test(val)) val = "https://" + val;
-        else return null;
-      }
-      try {
-        const u = new URL(val);
-        if (u.protocol === "http:" || u.protocol === "https:") return u.href;
-      } catch (e) {}
-      return null;
+  const $=id=>document.getElementById(id);
+  const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
+  function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
+  function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
+
+  const p=new URLSearchParams(location.search),go=p.get("go"),at=go?ITENS.find(x=>x.id===go):null;
+
+  if(p.get("gerar")==="1"){
+    $("telaCatalogo").classList.add("hidden");$("telaGerador").classList.remove("hidden");
+    $("gBtn").onclick=()=>{
+      const d=limparUrl($("gDest").value);if(!d)return alert("Coloque o Link 1 válido!");
+      const q=new URLSearchParams({bloquear:d,com:$("gCom").checked?"1":"0"});
+      if($("gNome").value.trim())q.set("nome",$("gNome").value.trim());
+      const yt=limparUrl($("gYt").value),lk=limparUrl($("gLike").value),dc=limparUrl($("gDc").value),d2=limparUrl($("gDest2").value);
+      if(yt)q.set("yt",yt);if(lk)q.set("like",lk);if(dc)q.set("dc",dc);if(d2)q.set("link2",d2);
+      $("gOut").value=location.href.split("?")[0]+"?"+q.toString();$("gRes").classList.remove("hidden");
+    };
+    $("gCopy").onclick=()=>copiarTexto($("gOut").value);
+  }else if(at||p.get("bloquear")){
+    $("telaCatalogo").classList.add("hidden");$("telaBloqueio").classList.remove("hidden");
+    const tit=p.get("nome")||(at?at.nome:null);if(tit)$("bTitulo").textContent=tit;
+    const dest=limparUrl(p.get("bloquear"))||(at?limparUrl(at.link):null)||"index.html";
+    const dest2=limparUrl(p.get("link2"))||(at?limparUrl(at.linkDireto):null);
+    const yt=limparUrl(p.get("yt"))||limparUrl(MEU_CANAL),vid=limparUrl(p.get("like"))||limparUrl(MEU_VIDEO),dc=limparUrl(p.get("dc"))||limparUrl(MEU_DISCORD);
+    const com=p.get("com")!==null?p.get("com")==="1":PEDIR_COMENTARIO;
+    const passos=[];
+    if(yt)passos.push({n:"Inscreva-se no Canal",u:yt,c:"bg-red-600",f:false});
+    if(vid)passos.push({n:"Deixe o Like no Vídeo",u:vid,c:"bg-zinc-800 border border-zinc-700",f:false});
+    if(com&&vid)passos.push({n:"Deixe um Comentário",u:vid,c:"bg-zinc-800 border border-zinc-700",f:false});
+    if(dc&&dc!=="https://discord.com/")passos.push({n:"Entrar no Discord",u:dc,c:"bg-indigo-600",f:false});
+    const cont=$("bContinuar"),cont2=$("bContinuar2");
+    function checar(){
+      const f=passos.filter(x=>x.f).length;$("bProgresso").textContent=f+" / "+passos.length;$("bBarra").style.width=(f/passos.length)*100+"%";
+      if(f===passos.length){cont.disabled=false;cont.className="mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-emerald-500 text-zinc-950 cursor-pointer";cont.textContent="🔓 Continue / Acessar Download";if(dest2){cont2.href=dest2;cont2.classList.remove("hidden");}}
     }
-
-    const p = new URLSearchParams(window.location.search);
-    const goKey = p.get("go");
-    const atalho = goKey ? ITENS.find(x => x.id === goKey) : null;
-
-    if (p.get("gerar") === "1") {
-      document.getElementById("telaCatalogo").classList.add("hidden");
-      document.getElementById("telaGerador").classList.remove("hidden");
-
-      document.getElementById("gBtn").onclick = () => {
-        const dest = limparUrl(document.getElementById("gDest").value);
-        if (!dest) return alert("Coloque o Link 1 válido!");
-        const q = new URLSearchParams();
-        q.set("bloquear", dest);
-        const nome = document.getElementById("gNome").value.trim();
-        if (nome) q.set("nome", nome);
-        const yt = limparUrl(document.getElementById("gYt").value);
-        const lk = limparUrl(document.getElementById("gLike").value);
-        const dc = limparUrl(document.getElementById("gDc").value);
-        const d2 = limparUrl(document.getElementById("gDest2").value);
-        if (yt) q.set("yt", yt);
-        if (lk) q.set("like", lk);
-        if (dc) q.set("dc", dc);
-        if (d2) q.set("link2", d2);
-        q.set("com", document.getElementById("gCom").checked ? "1" : "0");
-        document.getElementById("gOut").value = window.location.href.split("?")[0] + "?" + q.toString();
-        document.getElementById("gRes").classList.remove("hidden");
-      };
-      document.getElementById("gCopy").onclick = () => copiarTexto(document.getElementById("gOut").value);
-
-    } else if (atalho || p.get("bloquear")) {
-      document.getElementById("telaCatalogo").classList.add("hidden");
-      document.getElementById("telaBloqueio").classList.remove("hidden");
-
-      const titulo = p.get("nome") || (atalho ? atalho.nome : null);
-      if (titulo) document.getElementById("bTitulo").textContent = titulo;
-
-      const destino = limparUrl(p.get("bloquear")) || (atalho ? limparUrl(atalho.link) : null) || "index.html";
-      const destino2 = limparUrl(p.get("link2")) || (atalho ? limparUrl(atalho.link2) : null);
-      const ytUrl = limparUrl(p.get("yt")) || limparUrl(MEU_CANAL);
-      const videoUrl = limparUrl(p.get("like")) || limparUrl(MEU_VIDEO);
-      const dcUrl = limparUrl(p.get("dc")) || limparUrl(MEU_DISCORD);
-      const pedirCom = p.get("com") !== null ? p.get("com") === "1" : PEDIR_COMENTARIO;
-
-      const passos = [];
-      if (ytUrl) passos.push({ nome: "Inscreva-se no Canal", url: ytUrl, cor: "bg-red-600", feito: false });
-      if (videoUrl) passos.push({ nome: "Deixe o Like no Vídeo", url: videoUrl, cor: "bg-zinc-800 border border-zinc-700", feito: false });
-      if (pedirCom && videoUrl) passos.push({ nome: "Deixe um Comentário", url: videoUrl, cor: "bg-zinc-800 border border-zinc-700", feito: false });
-      if (dcUrl) passos.push({ nome: "Entrar no Discord", url: dcUrl, cor: "bg-indigo-600", feito: false });
-
-      const box = document.getElementById("bPassos");
-      const cont = document.getElementById("bContinuar");
-      const cont2 = document.getElementById("bContinuar2");
-
-      function checar() {
-        const feitos = passos.filter(x => x.feito).length;
-        document.getElementById("bProgresso").textContent = feitos + " / " + passos.length;
-        document.getElementById("bBarra").style.width = (feitos / passos.length) * 100 + "%";
-        if (feitos === passos.length) {
-          cont.disabled = false;
-          cont.className = "mt-6 w-full py-3.5 rounded-xl font-bold text-sm bg-emerald-600 text-white cursor-pointer";
-          cont.textContent = "🔓 Continue / Acessar Download";
-          if (destino2) {
-            cont2.href = destino2;
-            cont2.classList.remove("hidden");
-          }
-        }
-      }
-
-      passos.forEach(item => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white flex justify-between items-center " + item.cor;
-        btn.innerHTML = "<span></span><span class='text-xs'>Abrir →</span>";
-        btn.querySelectorAll("span")[0].textContent = item.nome;
-        btn.onclick = () => {
-          window.open(item.url, "_blank", "noopener,noreferrer");
-          if (item.feito) return;
-          btn.disabled = true;
-          btn.querySelectorAll("span")[1].textContent = "Verificando...";
-          setTimeout(() => {
-            item.feito = true;
-            btn.className = "w-full py-3.5 px-4 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-950/50 border border-emerald-700 flex justify-between items-center";
-            btn.querySelectorAll("span")[1].textContent = "✓ Concluído";
-            checar();
-          }, 5000);
-        };
-        box.appendChild(btn);
-      });
-
-      checar();
-      cont.onclick = () => { if (!cont.disabled) window.location.href = destino; };
-
-    } else {
-      let catAtual = "Todos";
-      let buscaAtual = "";
-      const grid = document.getElementById("gridCards");
-
-      function corStatus(st) {
-        if (st === "ONLINE") return "bg-emerald-500/20 text-emerald-400";
-        if (st === "ATUALIZANDO") return "bg-amber-500/20 text-amber-400";
-        return "bg-red-500/20 text-red-400";
-      }
-
-      function renderCatalogo() {
-        grid.innerHTML = "";
-        const lista = ITENS.filter(i => {
-          const okCat = catAtual === "Todos" || i.categoria === catAtual;
-          const okBusca = (i.nome + " " + i.jogo + " " + i.descricao).toLowerCase().includes(buscaAtual);
-          return okCat && okBusca;
+    passos.forEach(it=>{
+      const b=document.createElement("button");b.type="button";b.className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-white flex justify-between items-center "+it.c;
+      b.innerHTML="<span></span><span class='text-xs'>Abrir →</span>";b.querySelectorAll("span")[0].textContent=it.n;
+      b.onclick=()=>{window.open(it.u,"_blank","noopener,noreferrer");if(it.f)return;b.disabled=true;b.querySelectorAll("span")[1].textContent="Verificando...";setTimeout(()=>{it.f=true;b.className="w-full py-3.5 px-4 rounded-xl font-bold text-sm text-emerald-300 bg-emerald-950/50 border border-emerald-700 flex justify-between items-center";b.querySelectorAll("span")[1].textContent="✓ Concluído";checar();},5000);};
+      $("bPassos").appendChild(b);
+    });
+    checar();cont.onclick=()=>{if(!cont.disabled)location.href=dest;};
+  }else{
+    $("bannerDiscord").href=limparUrl(MEU_DISCORD)||"https://discord.com";$("bannerYoutube").href=limparUrl(MEU_CANAL)||"https://youtube.com";
+    $("menuBtn").onclick=()=>$("mobileMenu").classList.toggle("hidden");
+    let cat="Todos",busca="";
+    function render(){
+      const g=$("gridCards");g.innerHTML="";
+      const fl=ITENS.filter(i=>(cat==="Todos"||i.categoria===cat)&&(i.nome+" "+i.grupo+" "+i.subtitulo+" "+i.descricao).toLowerCase().includes(busca));
+      $("qtdResultados").textContent=fl.length;
+      if(!fl.length){g.innerHTML='<p class="text-center text-zinc-500 py-10 text-sm">Nenhum script encontrado.</p>';return;}
+      const gr={};fl.forEach(i=>{(gr[i.grupo]=gr[i.grupo]||[]).push(i);});
+      Object.keys(gr).forEach(ng=>{
+        const s=document.createElement("section"),h=document.createElement("h3");
+        h.className="text-[11px] font-extrabold tracking-[0.18em] text-red-400 uppercase mb-3";h.textContent=ng;s.appendChild(h);
+        const w=document.createElement("div");w.className="space-y-3";
+        gr[ng].forEach(it=>{
+          const c=document.createElement("div");c.className="rounded-2xl p-4 bg-gradient-to-br from-zinc-900/90 via-zinc-950 to-red-950/20 border border-red-900/25 flex items-center justify-between gap-3";
+          const ini=it.nome.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase(),im=imgSegura(it.imagem);
+          c.innerHTML=`<div class="flex-1 min-w-0"><div class="flex items-center gap-3"><div class="ct w-14 h-14 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center font-black text-red-400 text-sm"></div><div class="min-w-0"><div class="cs text-[10px] font-bold tracking-wider text-red-400 uppercase truncate"></div><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span class="cst text-[10px] font-extrabold text-emerald-400 uppercase truncate"></span></div><h4 class="cn text-sm sm:text-base font-black text-white uppercase truncate mt-0.5"></h4></div></div><p class="cd text-[11px] text-zinc-400 mt-2.5 truncate"></p></div><div class="cb flex flex-col gap-1.5 shrink-0 w-28 sm:w-32"></div>`;
+          const tb=c.querySelector(".ct");if(im){const ig=document.createElement("img");ig.src=im;ig.alt=it.nome;ig.className="w-full h-full object-cover";ig.onerror=()=>{tb.textContent=ini;};tb.appendChild(ig);}else tb.textContent=ini;
+          c.querySelector(".cs").textContent=it.subtitulo;c.querySelector(".cst").textContent=it.statusTexto;c.querySelector(".cn").textContent=it.nome;c.querySelector(".cd").textContent=it.descricao;
+          const bs=c.querySelector(".cb"),bd=document.createElement("a");
+          bd.className="py-2 px-3 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[10px] text-center uppercase";bd.textContent="⬇ DOWNLOAD";
+          bd.href=it.bloquear?("?go="+encodeURIComponent(it.id)):(limparUrl(it.link)||"#");if(!it.bloquear){bd.target="_blank";bd.rel="noopener noreferrer";}bs.appendChild(bd);
+          const du=limparUrl(it.linkDireto);if(du){const b2=document.createElement("a");b2.className="py-2 px-3 rounded-xl bg-blue-600 text-white font-black text-[10px] text-center uppercase";b2.textContent="🔗 LINK DIRETO";b2.href=du;b2.target="_blank";b2.rel="noopener noreferrer";bs.appendChild(b2);}
+          const tu=limparUrl(it.tutorial);if(tu){const b3=document.createElement("a");b3.className="py-2 px-3 rounded-xl bg-amber-400 text-zinc-950 font-black text-[10px] text-center uppercase";b3.textContent="▶ TUTORIAL";b3.href=tu;b3.target="_blank";b3.rel="noopener noreferrer";bs.appendChild(b3);}
+          w.appendChild(c);
         });
-
-        if (lista.length === 0) {
-          grid.innerHTML = '<p class="col-span-full text-center text-zinc-500 py-8 text-sm">Nenhum item encontrado.</p>';
-          return;
-        }
-
-        lista.forEach(item => {
-          const card = document.createElement("div");
-          card.className = "rounded-2xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between";
-          card.innerHTML = `
-            <div>
-              <div class="flex justify-between items-center mb-2">
-                <span class="c-jogo text-xs font-bold text-red-400 uppercase"></span>
-                <span class="c-st text-[10px] font-bold px-2 py-0.5 rounded-full ${corStatus(item.status)}"></span>
-              </div>
-              <h2 class="c-nome text-xl font-bold"></h2>
-              <p class="c-desc text-xs text-zinc-400 mt-1"></p>
-            </div>
-            <a class="c-btn mt-5 block text-center py-3 rounded-xl bg-red-600 hover:bg-red-500 font-bold text-sm text-white"></a>
-          `;
-          card.querySelector(".c-jogo").textContent = item.jogo;
-          card.querySelector(".c-st").textContent = item.status;
-          card.querySelector(".c-nome").textContent = item.nome;
-          card.querySelector(".c-desc").textContent = item.descricao;
-
-          const btn = card.querySelector(".c-btn");
-          if (item.bloquear) {
-            btn.href = "?go=" + encodeURIComponent(item.id);
-            btn.textContent = "Desbloquear & Baixar";
-          } else {
-            btn.href = item.link;
-            btn.target = "_blank";
-            btn.rel = "noopener noreferrer";
-            btn.textContent = "Baixar Direto";
-          }
-
-          grid.appendChild(card);
-        });
-      }
-
-      document.getElementById("busca").addEventListener("input", (e) => {
-        buscaAtual = e.target.value.toLowerCase();
-        renderCatalogo();
+        s.appendChild(w);g.appendChild(s);
       });
-
-      document.querySelectorAll(".cat-btn").forEach(b => {
-        b.onclick = () => {
-          catAtual = b.dataset.cat;
-          document.querySelectorAll(".cat-btn").forEach(x => x.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800");
-          b.className = "cat-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white";
-          renderCatalogo();
-        };
-      });
-
-      renderCatalogo();
     }
-  </script>
+    $("busca").oninput=e=>{busca=e.target.value.toLowerCase();render();};
+    document.onkeydown=e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("busca").focus();}};
+    document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll(".tab-btn").forEach(x=>x.className="tab-btn pb-3 border-b-2 border-transparent text-zinc-500");b.className="tab-btn pb-3 border-b-2 border-red-500 text-white";render();});
+    render();
+  }
+</script>
 </body>
   </html>
