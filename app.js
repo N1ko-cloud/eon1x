@@ -3,7 +3,7 @@ const MEU_CANAL = "https://www.youtube.com";
 const MEU_VIDEO = "https://www.youtube.com";
 const MEU_DISCORD = "https://discord.com";
 const PEDIR_COMENTARIO = true;
-const FUNDO_URL = "meuvideo.mp4"; // ou "meugif.gif"
+const FUNDO_URL = "Project 6 [78B6961].mp4"; // ou "meugif.gif"
 
 // ================= 2. SEUS EXECUTORES E JOGOS =================
 // Para marcar como desatualizado ou em manutenção, adicione na linha do item: statusTexto:"DESATUALIZADO", ou statusTexto:"ATUALIZANDO",
