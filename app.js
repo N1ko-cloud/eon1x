@@ -6,7 +6,10 @@ const PEDIR_COMENTARIO = true;
 
 // ================= 2. SEUS EXECUTORES E JOGOS =================
 const ITENS = [
-  {id:"delta",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",subtitulo:"EXECUTOR MOBILE",nome:"DELTA EXECUTOR",imagem:"",link:"https://link-target.net/11166291/Hrltc1lkg8cW",linkDireto:"",tutorial:""},
+  {id:"delta",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"DELTA EXECUTOR",imagem:"",link:"https://link-target.net/11166291/Hrltc1lkg8cW",linkDireto:"",tutorial:""},
+  {id:"exec-2",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"exec-3",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"exec-4",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 4",imagem:"",link:"",linkDireto:"",tutorial:""},
 
   {id:"99n-1",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"99n-2",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
@@ -36,11 +39,16 @@ const ITENS = [
   {id:"tf-1",grupo:"THROW FOOD",nome:"THROW FOOD HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"tf-2",grupo:"THROW FOOD",nome:"THROW FOOD HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"tf-3",grupo:"THROW FOOD",nome:"THROW FOOD HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""}
+  {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"apl-1",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-2",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-3",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-4",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""}
 ];
 
 const $=id=>document.getElementById(id);
-const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||"SCRIPTS DOS VÍDEOS",stOf=i=>i.statusTexto||"ATUALIZADO",descOf=i=>i.descricao||"Acesso rápido à página oficial.";
+const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||(i.categoria==="Executores Android"?"EXECUTOR MOBILE":"SCRIPTS DOS VÍDEOS"),stOf=i=>i.statusTexto||"ATUALIZADO",descOf=i=>i.descricao||"Acesso rápido à página oficial.";
 const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
 function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
 function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
