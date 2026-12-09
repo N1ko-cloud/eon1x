@@ -1,10 +1,12 @@
-// ================= 1. SEUS LINKS DO YOUTUBE E DISCORD =================
+// ================= 1. SEUS LINKS E WALLPAPER =================
 const MEU_CANAL = "https://www.youtube.com";
 const MEU_VIDEO = "https://www.youtube.com";
 const MEU_DISCORD = "https://discord.com";
 const PEDIR_COMENTARIO = true;
+const FUNDO_URL = "meuvideo.mp4"; // ou "meugif.gif"
 
 // ================= 2. SEUS EXECUTORES E JOGOS =================
+// Para marcar como desatualizado ou em manutenção, adicione na linha do item: statusTexto:"DESATUALIZADO", ou statusTexto:"ATUALIZANDO",
 const ITENS = [
   {id:"delta",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"DELTA EXECUTOR",imagem:"",link:"https://link-target.net/11166291/Hrltc1lkg8cW",linkDireto:"",tutorial:""},
   {id:"exec-2",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 2",imagem:"",link:"",linkDireto:"",tutorial:""},
@@ -52,6 +54,19 @@ const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||(i.categoria==="Exec
 const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
 function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
 function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
+function fundoSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(mp4|webm|gif|png|jpe?g|webp)$/i.test(v)?v:null;}
+function infoSt(s){const u=s.toUpperCase();if(/DESATUALIZADO|OFF|PATCH/.test(u))return{dot:"bg-red-500",txt:"text-red-400",tipo:"off"};if(/MANUTEN|ATUALIZANDO|BREVE/.test(u))return{dot:"bg-amber-400",txt:"text-amber-400",tipo:"wait"};return{dot:"bg-emerald-400",txt:"text-emerald-400",tipo:"ok"};}
+
+const fUrl=fundoSegura(FUNDO_URL);
+if(fUrl){
+  ["telaCatalogo","telaBloqueio","telaGerador"].forEach(id=>{const el=$(id);el.style.position="relative";el.style.zIndex="10";});
+  const bg=document.createElement("div");bg.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
+  const vid=/\.(mp4|webm)(\?|$)/i.test(fUrl),m=document.createElement(vid?"video":"img");
+  m.src=fUrl;m.style.cssText="width:100%;height:100%;object-fit:cover;opacity:0.45";
+  if(vid){m.autoplay=true;m.loop=true;m.muted=true;m.playsInline=true;m.setAttribute("muted","");m.setAttribute("playsinline","");}
+  const ov=document.createElement("div");ov.style.cssText="position:absolute;inset:0;background:rgba(9,9,11,0.68)";
+  bg.append(m,ov);document.body.prepend(bg);
+}
 
 const p=new URLSearchParams(location.search),go=p.get("go"),at=go?ITENS.find(x=>x.id===go):null;
 
@@ -105,13 +120,16 @@ if(p.get("gerar")==="1"){
       h.className="text-[11px] font-extrabold tracking-[0.18em] text-red-400 uppercase pb-2 mb-3 border-b border-zinc-900";h.textContent=ng;s.appendChild(h);
       const w=document.createElement("div");w.className="space-y-3";
       gr[ng].forEach(it=>{
-        const c=document.createElement("div");c.className="rounded-2xl p-4 bg-gradient-to-br from-zinc-900/90 via-zinc-950 to-red-950/20 border border-red-900/25 flex items-center justify-between gap-3";
+        const stTxt=stOf(it),st=infoSt(stTxt),c=document.createElement("div");
+        c.className="rounded-2xl p-4 bg-gradient-to-br from-zinc-900/85 via-zinc-950/90 to-red-950/25 border border-red-900/25 backdrop-blur-sm flex items-center justify-between gap-3";
         const ini=it.nome.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase(),im=imgSegura(it.imagem);
-        c.innerHTML=`<div class="flex-1 min-w-0"><div class="flex items-center gap-3"><div class="ct w-14 h-14 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center font-black text-red-400 text-sm"></div><div class="min-w-0"><div class="cs text-[10px] font-bold tracking-wider text-red-400 uppercase truncate"></div><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span class="cst text-[10px] font-extrabold text-emerald-400 uppercase truncate"></span></div><h4 class="cn text-sm sm:text-base font-black text-white uppercase truncate mt-0.5"></h4></div></div><p class="cd text-[11px] text-zinc-400 mt-2.5 truncate"></p></div><div class="cb flex flex-col gap-1.5 shrink-0 w-28 sm:w-32"></div>`;
+        c.innerHTML=`<div class="flex-1 min-w-0"><div class="flex items-center gap-3"><div class="ct w-14 h-14 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center font-black text-red-400 text-sm"></div><div class="min-w-0"><div class="cs text-[10px] font-bold tracking-wider text-red-400 uppercase truncate"></div><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full ${st.dot} shrink-0"></span><span class="cst text-[10px] font-extrabold ${st.txt} uppercase truncate"></span></div><h4 class="cn text-sm sm:text-base font-black text-white uppercase truncate mt-0.5"></h4></div></div><p class="cd text-[11px] text-zinc-400 mt-2.5 truncate"></p></div><div class="cb flex flex-col gap-1.5 shrink-0 w-28 sm:w-32"></div>`;
         const tb=c.querySelector(".ct");if(im){const ig=document.createElement("img");ig.src=im;ig.alt=it.nome;ig.className="w-full h-full object-cover";ig.onerror=()=>{tb.textContent=ini;};tb.appendChild(ig);}else tb.textContent=ini;
-        c.querySelector(".cs").textContent=subOf(it);c.querySelector(".cst").textContent=stOf(it);c.querySelector(".cn").textContent=it.nome;c.querySelector(".cd").textContent=descOf(it);
+        c.querySelector(".cs").textContent=subOf(it);c.querySelector(".cst").textContent=stTxt;c.querySelector(".cn").textContent=it.nome;c.querySelector(".cd").textContent=descOf(it);
         const bs=c.querySelector(".cb"),bd=document.createElement("a");
-        bd.className="py-2 px-3 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[10px] text-center uppercase";bd.textContent="⬇ DOWNLOAD";
+        if(st.tipo==="off"){bd.className="py-2 px-3 rounded-xl bg-red-950/80 border border-red-500/40 text-red-300 font-black text-[10px] text-center uppercase";bd.textContent="⚠ DESATUALIZADO";bd.onclick=e=>{if(!confirm("Este item está DESATUALIZADO. Abrir mesmo assim?"))e.preventDefault();};}
+        else if(st.tipo==="wait"){bd.className="py-2 px-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black text-[10px] text-center uppercase";bd.textContent="⏳ ATUALIZANDO";}
+        else{bd.className="py-2 px-3 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[10px] text-center uppercase";bd.textContent="⬇ DOWNLOAD";}
         bd.href=it.bloquear!==false?("?go="+encodeURIComponent(it.id)):(limparUrl(it.link)||"#");if(it.bloquear===false){bd.target="_blank";bd.rel="noopener noreferrer";}bs.appendChild(bd);
         const du=limparUrl(it.linkDireto);if(du){const b2=document.createElement("a");b2.className="py-2 px-3 rounded-xl bg-blue-600 text-white font-black text-[10px] text-center uppercase";b2.textContent="🔗 LINK DIRETO";b2.href=du;b2.target="_blank";b2.rel="noopener noreferrer";bs.appendChild(b2);}
         const tu=limparUrl(it.tutorial);if(tu){const b3=document.createElement("a");b3.className="py-2 px-3 rounded-xl bg-amber-400 text-zinc-950 font-black text-[10px] text-center uppercase";b3.textContent="▶ TUTORIAL";b3.href=tu;b3.target="_blank";b3.rel="noopener noreferrer";bs.appendChild(b3);}
@@ -124,4 +142,4 @@ if(p.get("gerar")==="1"){
   document.onkeydown=e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("busca").focus();}};
   document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll(".tab-btn").forEach(x=>x.className="tab-btn pb-3 border-b-2 border-transparent text-zinc-500");b.className="tab-btn pb-3 border-b-2 border-red-500 text-white";render();});
   render();
-  }
+    }
