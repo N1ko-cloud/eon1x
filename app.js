@@ -62,7 +62,7 @@ if(fUrl){
   ["telaCatalogo","telaBloqueio","telaGerador"].forEach(id=>{const el=$(id);el.style.position="relative";el.style.zIndex="10";});
   const bg=document.createElement("div");bg.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
   const vid=/\.(mp4|webm)(\?|$)/i.test(fUrl),m=document.createElement(vid?"video":"img");
-  m.src=fUrl;m.style.cssText="width:100%;height:100%;object-fit:cover;opacity:0.85";
+  m.src=fUrl;m.style.cssText="width:100%;height:100%;object-fit:cover;opacity:0.65";
   if(vid){m.autoplay=true;m.loop=true;m.muted=true;m.playsInline=true;m.setAttribute("muted","");m.setAttribute("playsinline","");}
   const ov=document.createElement("div");ov.style.cssText="position:absolute;inset:0;background:rgba(9,9,11,0.68)";
   bg.append(m,ov);document.body.prepend(bg);
