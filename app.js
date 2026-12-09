@@ -54,7 +54,7 @@ const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||(i.categoria==="Exec
 const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
 function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
 function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
-function fundoSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(mp4|webm|gif|png|jpe?g|webp)$/i.test(v)?v:null;}
+function fundoSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/\[\] ]+\.(mp4|webm|gif|png|jpe?g|webp)$/i.test(v)?encodeURI(v):null;}
 function infoSt(s){const u=s.toUpperCase();if(/DESATUALIZADO|OFF|PATCH/.test(u))return{dot:"bg-red-500",txt:"text-red-400",tipo:"off"};if(/MANUTEN|ATUALIZANDO|BREVE/.test(u))return{dot:"bg-amber-400",txt:"text-amber-400",tipo:"wait"};return{dot:"bg-emerald-400",txt:"text-emerald-400",tipo:"ok"};}
 
 const fUrl=fundoSegura(FUNDO_URL);
@@ -62,7 +62,7 @@ if(fUrl){
   ["telaCatalogo","telaBloqueio","telaGerador"].forEach(id=>{const el=$(id);el.style.position="relative";el.style.zIndex="10";});
   const bg=document.createElement("div");bg.style.cssText="position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden";
   const vid=/\.(mp4|webm)(\?|$)/i.test(fUrl),m=document.createElement(vid?"video":"img");
-  m.src=fUrl;m.style.cssText="width:100%;height:100%;object-fit:cover;opacity:0.45";
+  m.src=fUrl;m.style.cssText="width:100%;height:100%;object-fit:cover;opacity:0.85";
   if(vid){m.autoplay=true;m.loop=true;m.muted=true;m.playsInline=true;m.setAttribute("muted","");m.setAttribute("playsinline","");}
   const ov=document.createElement("div");ov.style.cssText="position:absolute;inset:0;background:rgba(9,9,11,0.68)";
   bg.append(m,ov);document.body.prepend(bg);
