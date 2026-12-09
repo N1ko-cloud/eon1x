@@ -6,16 +6,41 @@ const PEDIR_COMENTARIO = true;
 
 // ================= 2. SEUS EXECUTORES E JOGOS =================
 const ITENS = [
-  { id:"delta", grupo:"EXECUTORES ANDROID", categoria:"Executores Android", subtitulo:"EXECUTOR MOBILE", statusTexto:"ATUALIZADO", nome:"DELTA EXECUTOR", descricao:"Acesso rápido à página oficial.", imagem:"", link:"https://link-target.net/11166291/Hrltc1lkg8cW", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"99-nights", grupo:"99 NIGHTS IN FOREST", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO", nome:"99 NIGHTS HUB", descricao:"Acesso rápido à página oficial.", imagem:"", link:"", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"blox-fruits", grupo:"BLOX FRUITS", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO E SEM KEY!", nome:"BLOOM HUB", descricao:"Acesso rápido à página oficial.", imagem:"H6UTJVZMWBM6ZOVX47ZBKAEUPQ.jpg", link:"https://link-hub.net/11166291/eACjGTNMe65b", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"vox-seas", grupo:"VOX SEAS", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO", nome:"VOX SEAS HUB", descricao:"Acesso rápido à página oficial.", imagem:"", link:"", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"king-legacy", grupo:"KING LEGACY", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO", nome:"KING LEGACY HUB", descricao:"Acesso rápido à página oficial.", imagem:"", link:"", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"anime-dimensions", grupo:"ANIME DIMENSIONS", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO", nome:"ANIME DIMENSIONS HUB", descricao:"Acesso rápido à página oficial.", imagem:"", link:"", linkDireto:"", tutorial:"", bloquear:true },
-  { id:"throw-food", grupo:"THROW FOOD", categoria:"Scripts", subtitulo:"SCRIPTS DOS VÍDEOS", statusTexto:"ATUALIZADO", nome:"THROW FOOD HUB", descricao:"Acesso rápido à página oficial.", imagem:"", link:"", linkDireto:"", tutorial:"", bloquear:true }
+  {id:"delta",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",subtitulo:"EXECUTOR MOBILE",nome:"DELTA EXECUTOR",imagem:"",link:"https://link-target.net/11166291/Hrltc1lkg8cW",linkDireto:"",tutorial:""},
+
+  {id:"99n-1",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-2",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-3",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-4",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"blox-fruits",grupo:"BLOX FRUITS",statusTexto:"ATUALIZADO E SEM KEY!",nome:"BLOX FRUITS HUB",imagem:"H6UTJVZMWBM6ZOVX47ZBKAEUPQ.jpg",link:"https://link-hub.net/11166291/eACjGTNMe65b",linkDireto:"",tutorial:""},
+  {id:"bf-2",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"bf-3",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"bf-4",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"vs-1",grupo:"VOX SEAS",nome:"VOX SEAS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"vs-2",grupo:"VOX SEAS",nome:"VOX SEAS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"vs-3",grupo:"VOX SEAS",nome:"VOX SEAS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"vs-4",grupo:"VOX SEAS",nome:"VOX SEAS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"kl-1",grupo:"KING LEGACY",nome:"KING LEGACY HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-2",grupo:"KING LEGACY",nome:"KING LEGACY HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-3",grupo:"KING LEGACY",nome:"KING LEGACY HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-4",grupo:"KING LEGACY",nome:"KING LEGACY HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"ad-1",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-2",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-3",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-4",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+
+  {id:"tf-1",grupo:"THROW FOOD",nome:"THROW FOOD HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-2",grupo:"THROW FOOD",nome:"THROW FOOD HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-3",grupo:"THROW FOOD",nome:"THROW FOOD HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""}
 ];
 
 const $=id=>document.getElementById(id);
+const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||"SCRIPTS DOS VÍDEOS",stOf=i=>i.statusTexto||"ATUALIZADO",descOf=i=>i.descricao||"Acesso rápido à página oficial.";
 const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
 function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
 function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
@@ -63,7 +88,7 @@ if(p.get("gerar")==="1"){
   let cat="Todos",busca="";
   function render(){
     const g=$("gridCards");g.innerHTML="";
-    const fl=ITENS.filter(i=>(cat==="Todos"||i.categoria===cat)&&(i.nome+" "+i.grupo+" "+i.subtitulo+" "+i.descricao).toLowerCase().includes(busca));
+    const fl=ITENS.filter(i=>(cat==="Todos"||catOf(i)===cat)&&(i.nome+" "+i.grupo+" "+subOf(i)+" "+descOf(i)).toLowerCase().includes(busca));
     $("qtdResultados").textContent=fl.length;
     if(!fl.length){g.innerHTML='<p class="text-center text-zinc-500 py-10 text-sm">Nenhum script encontrado.</p>';return;}
     const gr={};fl.forEach(i=>{(gr[i.grupo]=gr[i.grupo]||[]).push(i);});
@@ -76,10 +101,10 @@ if(p.get("gerar")==="1"){
         const ini=it.nome.split(" ").slice(0,2).map(x=>x[0]).join("").toUpperCase(),im=imgSegura(it.imagem);
         c.innerHTML=`<div class="flex-1 min-w-0"><div class="flex items-center gap-3"><div class="ct w-14 h-14 rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden shrink-0 flex items-center justify-center font-black text-red-400 text-sm"></div><div class="min-w-0"><div class="cs text-[10px] font-bold tracking-wider text-red-400 uppercase truncate"></div><div class="flex items-center gap-1.5 mt-0.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span><span class="cst text-[10px] font-extrabold text-emerald-400 uppercase truncate"></span></div><h4 class="cn text-sm sm:text-base font-black text-white uppercase truncate mt-0.5"></h4></div></div><p class="cd text-[11px] text-zinc-400 mt-2.5 truncate"></p></div><div class="cb flex flex-col gap-1.5 shrink-0 w-28 sm:w-32"></div>`;
         const tb=c.querySelector(".ct");if(im){const ig=document.createElement("img");ig.src=im;ig.alt=it.nome;ig.className="w-full h-full object-cover";ig.onerror=()=>{tb.textContent=ini;};tb.appendChild(ig);}else tb.textContent=ini;
-        c.querySelector(".cs").textContent=it.subtitulo;c.querySelector(".cst").textContent=it.statusTexto;c.querySelector(".cn").textContent=it.nome;c.querySelector(".cd").textContent=it.descricao;
+        c.querySelector(".cs").textContent=subOf(it);c.querySelector(".cst").textContent=stOf(it);c.querySelector(".cn").textContent=it.nome;c.querySelector(".cd").textContent=descOf(it);
         const bs=c.querySelector(".cb"),bd=document.createElement("a");
         bd.className="py-2 px-3 rounded-xl bg-emerald-500 text-zinc-950 font-black text-[10px] text-center uppercase";bd.textContent="⬇ DOWNLOAD";
-        bd.href=it.bloquear?("?go="+encodeURIComponent(it.id)):(limparUrl(it.link)||"#");if(!it.bloquear){bd.target="_blank";bd.rel="noopener noreferrer";}bs.appendChild(bd);
+        bd.href=it.bloquear!==false?("?go="+encodeURIComponent(it.id)):(limparUrl(it.link)||"#");if(it.bloquear===false){bd.target="_blank";bd.rel="noopener noreferrer";}bs.appendChild(bd);
         const du=limparUrl(it.linkDireto);if(du){const b2=document.createElement("a");b2.className="py-2 px-3 rounded-xl bg-blue-600 text-white font-black text-[10px] text-center uppercase";b2.textContent="🔗 LINK DIRETO";b2.href=du;b2.target="_blank";b2.rel="noopener noreferrer";bs.appendChild(b2);}
         const tu=limparUrl(it.tutorial);if(tu){const b3=document.createElement("a");b3.className="py-2 px-3 rounded-xl bg-amber-400 text-zinc-950 font-black text-[10px] text-center uppercase";b3.textContent="▶ TUTORIAL";b3.href=tu;b3.target="_blank";b3.rel="noopener noreferrer";bs.appendChild(b3);}
         w.appendChild(c);
@@ -91,4 +116,4 @@ if(p.get("gerar")==="1"){
   document.onkeydown=e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("busca").focus();}};
   document.querySelectorAll(".tab-btn").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll(".tab-btn").forEach(x=>x.className="tab-btn pb-3 border-b-2 border-transparent text-zinc-500");b.className="tab-btn pb-3 border-b-2 border-red-500 text-white";render();});
   render();
-   }
+  }
