@@ -1,5 +1,5 @@
 // ================= 1. SEUS LINKS, WALLPAPER E FOTOS =================
-const MEU_CANAL = "https://www.youtube.com";
+const MEU_CANAL = "https://www.youtube.com/@eoon1x";
 const MEU_VIDEO = "https://www.youtube.com";
 const MEU_DISCORD = "https://discord.com";
 const PEDIR_COMENTARIO = true;
