@@ -21,9 +21,9 @@ const ITENS = [
   {id:"99n-4",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
 
   {id:"blox-fruits",grupo:"BLOX FRUITS",statusTexto:"ATUALIZADO E SEM KEY!",nome:"BLOX FRUITS HUB",imagem:"H6UTJVZMWBM6ZOVX47ZBKAEUPQ.jpg",link:"https://link-hub.net/11166291/eACjGTNMe65b",linkDireto:"",tutorial:""},
-  {id:"bf-2",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"bf-3",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"bf-4",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"bf-2",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 2",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"bf-3",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 3",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"bf-4",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 4",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
 
   {id:"vs-1",grupo:"VOX SEAS",nome:"VOX SEAS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"vs-2",grupo:"VOX SEAS",nome:"VOX SEAS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
