@@ -26,8 +26,8 @@ const ITENS = [
   {id:"bf-4",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 4",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
 
   {id:"vs-1",grupo:"VOX SEAS",nome:"VOX SEAS HUB 1",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
-  {id:"vs-2",grupo:"VOX SEAS",nome:"VOX SEAS HUB 2",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
-  {id:"vs-3",grupo:"VOX SEAS",nome:"VOX SEAS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"vs-2",grupo:"VOX SEAS",nome:"VOX SEAS HUB 2",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"vs-3",grupo:"VOX SEAS",nome:"VOX SEAS HUB 3",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
   {id:"vs-4",grupo:"VOX SEAS",nome:"VOX SEAS HUB 4",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
 
   {id:"kl-1",grupo:"KING LEGACY",nome:"KING LEGACY HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
