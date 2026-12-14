@@ -1,12 +1,14 @@
-// ================= 1. SEUS LINKS E WALLPAPER =================
+// ================= 1. SEUS LINKS, WALLPAPER E FOTOS =================
 const MEU_CANAL = "https://www.youtube.com";
 const MEU_VIDEO = "https://www.youtube.com";
 const MEU_DISCORD = "https://discord.com";
 const PEDIR_COMENTARIO = true;
-const FUNDO_URL = "Project 6 [78B6961].mp4"; // ou "meugif.gif"
+const FUNDO_URL = "Project 6 [78B6961].mp4";
+const FOTO_LOGO = "IMG-20261214-WA0001.jpg";
+const FOTO_DISCORD = "IMG-20261214-WA0001.jpg";
+const FOTO_YOUTUBE = "IMG-20261214-WA0002.jpg";
 
 // ================= 2. SEUS EXECUTORES E JOGOS =================
-// Para marcar como desatualizado ou em manutenção, adicione na linha do item: statusTexto:"DESATUALIZADO", ou statusTexto:"ATUALIZANDO",
 const ITENS = [
   {id:"delta",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"DELTA EXECUTOR",imagem:"",link:"https://link-target.net/11166291/Hrltc1lkg8cW",linkDireto:"",tutorial:""},
   {id:"exec-2",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 2",imagem:"",link:"",linkDireto:"",tutorial:""},
@@ -53,8 +55,9 @@ const $=id=>document.getElementById(id);
 const catOf=i=>i.categoria||"Scripts",subOf=i=>i.subtitulo||(i.categoria==="Executores Android"?"EXECUTOR MOBILE":"SCRIPTS DOS VÍDEOS"),stOf=i=>i.statusTexto||"ATUALIZADO",descOf=i=>i.descricao||"Acesso rápido à página oficial.";
 const copiarTexto=t=>navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert("Copiado!")).catch(()=>prompt("Copie:",t)):prompt("Copie:",t);
 function limparUrl(r){if(!r)return null;let v=r.trim();if(!/^https?:\/\//i.test(v)){if(/^[a-z0-9.-]+\.[a-z]{2,}/i.test(v))v="https://"+v;else return null;}try{const u=new URL(v);return(u.protocol==="http:"||u.protocol==="https:")?u.href:null;}catch(e){return null;}}
-function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/]+\.(png|jpe?g|webp|gif)$/i.test(v)?v:null;}
+function imgSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/\[\] ]+\.(png|jpe?g|webp|gif)$/i.test(v)?encodeURI(v):null;}
 function fundoSegura(s){if(!s)return null;const v=s.trim();if(/^https?:\/\//i.test(v))return limparUrl(v);return /^[a-z0-9_.\-\/\[\] ]+\.(mp4|webm|gif|png|jpe?g|webp)$/i.test(v)?encodeURI(v):null;}
+function trocarFoto(el,a){const u=imgSegura(a);if(!el||!u)return;const t=el.textContent;el.textContent="";el.classList.add("overflow-hidden");const i=document.createElement("img");i.src=u;i.className="w-full h-full object-cover";i.onerror=()=>{el.textContent=t;};el.appendChild(i);}
 function infoSt(s){const u=s.toUpperCase();if(/DESATUALIZADO|OFF|PATCH/.test(u))return{dot:"bg-red-500",txt:"text-red-400",tipo:"off"};if(/MANUTEN|ATUALIZANDO|BREVE/.test(u))return{dot:"bg-amber-400",txt:"text-amber-400",tipo:"wait"};return{dot:"bg-emerald-400",txt:"text-emerald-400",tipo:"ok"};}
 
 const fUrl=fundoSegura(FUNDO_URL);
@@ -108,6 +111,9 @@ if(p.get("gerar")==="1"){
 }else{
   $("bannerDiscord").href=limparUrl(MEU_DISCORD)||"https://discord.com";$("bannerYoutube").href=limparUrl(MEU_CANAL)||"https://youtube.com";
   $("menuBtn").onclick=()=>$("mobileMenu").classList.toggle("hidden");
+  trocarFoto(document.querySelector("#telaCatalogo header .w-9"),FOTO_LOGO);
+  trocarFoto($("bannerDiscord").parentElement.querySelector(".w-12"),FOTO_DISCORD);
+  trocarFoto($("bannerYoutube").parentElement.querySelector(".w-12"),FOTO_YOUTUBE);
   let cat="Todos",busca="";
   function render(){
     const g=$("gridCards");g.innerHTML="";
