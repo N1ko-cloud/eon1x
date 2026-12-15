@@ -15,10 +15,10 @@ const ITENS = [
   {id:"exec-3",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 3",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"exec-4",grupo:"EXECUTORES ANDROID",categoria:"Executores Android",nome:"EXECUTOR ANDROID 4",imagem:"",link:"",linkDireto:"",tutorial:""},
 
-  {id:"99n-1",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"99n-2",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"99n-3",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"99n-4",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-1",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 1",imagem:"roblox-99.webp",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-2",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 2",imagem:"roblox-99.webp",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-3",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 3",imagem:"roblox-99.webp",link:"",linkDireto:"",tutorial:""},
+  {id:"99n-4",grupo:"99 NIGHTS IN FOREST",nome:"99 NIGHTS HUB 4",imagem:"roblox-99.webp",link:"",linkDireto:"",tutorial:""},
 
   {id:"blox-fruits",grupo:"BLOX FRUITS",statusTexto:"ATUALIZADO E SEM KEY!",nome:"BLOX FRUITS HUB",imagem:"H6UTJVZMWBM6ZOVX47ZBKAEUPQ.jpg",link:"https://link-hub.net/11166291/eACjGTNMe65b",linkDireto:"",tutorial:""},
   {id:"bf-2",grupo:"BLOX FRUITS",nome:"BLOX FRUITS HUB 2",imagem:"IMG-20261214-WA0003.jpg",link:"",linkDireto:"",tutorial:""},
