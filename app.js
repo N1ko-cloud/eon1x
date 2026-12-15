@@ -35,10 +35,10 @@ const ITENS = [
   {id:"kl-3",grupo:"KING LEGACY",nome:"KING LEGACY HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"kl-4",grupo:"KING LEGACY",nome:"KING LEGACY HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
 
-  {id:"ad-1",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"ad-2",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"ad-3",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"ad-4",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-1",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 1",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-2",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 2",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-3",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 3",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"ad-4",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 4",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
 
   {id:"tf-1",grupo:"THROW FOOD",nome:"THROW FOOD HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"tf-2",grupo:"THROW FOOD",nome:"THROW FOOD HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
