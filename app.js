@@ -30,10 +30,10 @@ const ITENS = [
   {id:"vs-3",grupo:"VOX SEAS",nome:"VOX SEAS HUB 3",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
   {id:"vs-4",grupo:"VOX SEAS",nome:"VOX SEAS HUB 4",imagem:"channels4_profile.jpg",link:"",linkDireto:"",tutorial:""},
 
-  {id:"kl-1",grupo:"KING LEGACY",nome:"KING LEGACY HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"kl-2",grupo:"KING LEGACY",nome:"KING LEGACY HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"kl-3",grupo:"KING LEGACY",nome:"KING LEGACY HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"kl-4",grupo:"KING LEGACY",nome:"KING LEGACY HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-1",grupo:"KING LEGACY",nome:"KING LEGACY HUB 1",imagem:"kinglegacy.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-2",grupo:"KING LEGACY",nome:"KING LEGACY HUB 2",imagem:"kinglegacy.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-3",grupo:"KING LEGACY",nome:"KING LEGACY HUB 3",imagem:"kinglegacy.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"kl-4",grupo:"KING LEGACY",nome:"KING LEGACY HUB 4",imagem:"kinglegacy.jpeg",link:"",linkDireto:"",tutorial:""},
 
   {id:"ad-1",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 1",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
   {id:"ad-2",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 2",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
@@ -45,10 +45,10 @@ const ITENS = [
   {id:"tf-3",grupo:"THROW FOOD",nome:"THROW FOOD HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
   {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""},
 
-  {id:"apl-1",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 1",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"apl-2",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 2",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"apl-3",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 3",imagem:"",link:"",linkDireto:"",tutorial:""},
-  {id:"apl-4",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 4",imagem:"",link:"",linkDireto:"",tutorial:""}
+  {id:"apl-1",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 1",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-2",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 2",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-3",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 3",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""},
+  {id:"apl-4",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 4",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""}
 ];
 
 const $=id=>document.getElementById(id);
