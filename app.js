@@ -40,10 +40,10 @@ const ITENS = [
   {id:"ad-3",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 3",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
   {id:"ad-4",grupo:"ANIME DIMENSIONS",nome:"ANIME DIMENSIONS HUB 4",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
 
-  {id:"tf-1",grupo:"THROW FOOD",nome:"THROW FOOD HUB 1",imagem:"animedimensions.jpeg",link:"",linkDireto:"",tutorial:""},
-  {id:"tf-2",grupo:"THROW FOOD",nome:"THROW FOOD HUB 2",imagem:"images (1).jpeg",link:"",linkDireto:"",tutorial:""},
-  {id:"tf-3",grupo:"THROW FOOD",nome:"THROW FOOD HUB 3",imagem:"images (1).jpeg",link:"",linkDireto:"",tutorial:""},
-  {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"images (1).jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-1",grupo:"THROW FOOD",nome:"THROW FOOD HUB 1",imagem:"animal.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-2",grupo:"THROW FOOD",nome:"THROW FOOD HUB 2",imagem:"animal.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-3",grupo:"THROW FOOD",nome:"THROW FOOD HUB 3",imagem:"animal.jpeg",link:"",linkDireto:"",tutorial:""},
+  {id:"tf-4",grupo:"THROW FOOD",nome:"THROW FOOD HUB 4",imagem:"animal.jpeg",link:"",linkDireto:"",tutorial:""},
 
   {id:"apl-1",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 1",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""},
   {id:"apl-2",grupo:"ANIME PIXEL LEGENDS",nome:"ANIME PIXEL HUB 2",imagem:"pixel.jpg",link:"",linkDireto:"",tutorial:""},
